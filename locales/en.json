@@ -1,0 +1,83 @@
+{
+  "_language": { "code": "en", "short": "EN", "name": "English" },
+  "meta": {
+    "title": "Velika ada — Restaurant by the water",
+    "description": "Velika ada restaurant — home-style cooking in nature, right by the water.",
+    "ogLocale": "en_US"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "navLabel": "Main menu",
+    "langLabel": "Choose language"
+  },
+  "nav": {
+    "story": "Our story",
+    "menu": "Menu",
+    "gallery": "Gallery",
+    "contact": "Contact"
+  },
+  "cta": { "book": "Book a table" },
+  "hero": {
+    "alt": "Velika ada restaurant by the water",
+    "text": "Home-style cooking in nature, right by the water.",
+    "storyLink": "Read how it all began"
+  },
+  "story": {
+    "heading": "How Velika ada began",
+    "lead": "Every place has a beginning. This is ours, from the first day to today.",
+    "c1": {
+      "gauge": "Beginning",
+      "label": "[year]",
+      "title": "How it all began",
+      "text": "This is where the story of the very beginning goes: who came here first and why this spot by the water. We'll fill it in once the details are collected."
+    },
+    "c2": {
+      "gauge": "First guests",
+      "label": "[year]",
+      "title": "The first tables by the water",
+      "text": "This is where the story of the first guests goes: how they found out about the place, what was cooked first and what the first day looked like."
+    },
+    "c3": {
+      "gauge": "Growing",
+      "label": "[year]",
+      "title": "The place grows",
+      "text": "This is where the story of how the restaurant grew goes: a new terrace, new dishes, people who became part of the team."
+    },
+    "c4": {
+      "gauge": "Today",
+      "label": "Today",
+      "title": "Velika ada today",
+      "text": "This is where we describe the restaurant today and what guests remember it for."
+    }
+  },
+  "menu": {
+    "heading": "Menu",
+    "lead": "A selection from our kitchen. Ask your server for the full menu and today's specials.",
+    "group1": "From the river",
+    "group2": "From the grill",
+    "group3": "Home cooking",
+    "dishName": "Dish name",
+    "dishDesc": "Short description: main ingredients and how it's prepared."
+  },
+  "gallery": {
+    "heading": "Gallery",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "label": "Photos of the restaurant",
+    "alt": "Photo description"
+  },
+  "contact": {
+    "heading": "Visit us by the water",
+    "lead": "For larger groups and celebrations, we recommend booking a day ahead.",
+    "call": "Call to book",
+    "addressLabel": "Address",
+    "address": "[Street and number]<br>[Town], Bosnia and Herzegovina",
+    "hoursLabel": "Opening hours",
+    "hours": "Mon – Fri: [00–00]<br>Sat – Sun: [00–00]",
+    "phoneLabel": "Phone",
+    "map": "The location map goes here."
+  },
+  "footer": { "copy": "Velika ada Restaurant" }
+}

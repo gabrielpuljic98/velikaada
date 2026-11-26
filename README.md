@@ -4,16 +4,36 @@ Statična stranica (HTML, CSS, JavaScript) bez biblioteka i bez build koraka.
 
 ## Pokretanje
 
-Otvori `index.html` u browseru. Bolje je pokrenuti lokalni server, npr. **Live Server** ekstenzijom u VS Code-u, ili:
+Pokreni lokalni server (npr. **Live Server** u VS Code-u, ili `npx serve .`) i otvori `http://localhost:…/`.
+Direktno otvaranje fajla (`file://`) radi za početnu, ali linkovi na `hr/` i `de/` neće otvoriti stranicu.
 
-```bash
-npx serve .
-```
+## Jezici
+
+| Jezik | Adresa | Prijevodi |
+|---|---|---|
+| English (početna) | `/` | `locales/en.json` |
+| Hrvatski | `/hr/` | `locales/hr.json` |
+| Deutsch | `/de/` | `locales/de.json` |
+
+**Važno:** `index.html`, `hr/index.html` i `de/index.html` se **generiraju**. Ne uređuj ih ručno.
+
+1. Struktura i HTML → `src/template.html` (tekst piše kao `{{menu.heading}}`)
+2. Tekst → `locales/*.json`
+3. Pokreni `node build.js` (treba samo Node.js, bez `npm install`)
+4. Commitaj i generirane fajlove, jer ih GitHub Pages servira takve kakvi jesu
+
+Ako u nekom jeziku fali prijevod, build stane i ispiše koji ključ fali.
+
+**Novi jezik:** napravi `locales/it.json` (kopija `en.json`), prevedi, dodaj `'it'` u `LANGUAGES` u `build.js`.
+
+Svaki jezik ima svoju adresu (a ne zamjenu teksta JavaScriptom) jer tako Google indeksira svaku verziju posebno. `hreflang` oznake u `<head>` mu govore da su to iste stranice na različitim jezicima. Kad dobiješ domenu, promijeni `SITE_URL` u `build.js`.
 
 ## Struktura
 
 ```
-index.html          sve sekcije stranice
+src/template.html   HTML šablon (ovdje se mijenja struktura)
+locales/*.json      prijevodi (en, hr, de)
+build.js            generira index.html, hr/index.html, de/index.html
 css/style.css       stilovi (tokeni boja i fontova su na vrhu fajla)
 js/main.js          meni, scroll animacija priče, paralaksa, galerija
 assets/images/      slike (trenutno placeholderi .svg)
@@ -30,7 +50,7 @@ assets/images/      slike (trenutno placeholderi .svg)
 | Krečnjak | `#E6E1D3` | glavna pozadina |
 | Hrđa | `#8A4B2A` | cijene, fokus |
 
-Fontovi: **Young Serif** (naslovi) i **Hanken Grotesk** (tekst), s Google Fonts.
+Fontovi: **Playfair Display** (naslovi) i **Lato** (tekst, debljine 400 i 700), s Google Fonts.
 
 ## Kako radi scroll priča
 

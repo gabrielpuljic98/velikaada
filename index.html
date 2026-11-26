@@ -1,60 +1,74 @@
 <!DOCTYPE html>
-<html lang="hr" class="no-js">
+<!-- GENERIRANO iz src/template.html + locales/en.json. Ne uređuj ručno — pokreni: node build.js -->
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Velika ada — restoran uz vodu</title>
-  <meta name="description" content="Restoran Velika ada — domaća kuhinja u prirodi, uz samu vodu.">
+  <title>Velika ada — Restaurant by the water</title>
+  <meta name="description" content="Velika ada restaurant — home-style cooking in nature, right by the water.">
   <meta name="theme-color" content="#23291F">
+  <meta property="og:title" content="Velika ada — Restaurant by the water">
+  <meta property="og:description" content="Velika ada restaurant — home-style cooking in nature, right by the water.">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://gabrielpuljic98.github.io/velikaada/">
+  <link rel="alternate" hreflang="hr" href="https://gabrielpuljic98.github.io/velikaada/hr/">
+  <link rel="alternate" hreflang="de" href="https://gabrielpuljic98.github.io/velikaada/de/">
+  <link rel="alternate" hreflang="x-default" href="https://gabrielpuljic98.github.io/velikaada/">
 
   <!-- Kad se JS učita, "no-js" postaje "js". CSS koristi ovo da sakrije stvari samo ako će ih JS kasnije prikazati. -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============ ZAGLAVLJE ============ -->
   <header class="site-header">
-    <a class="site-header__logo" href="#">Velika ada</a>
+    <a class="site-header__logo" href="./">Velika ada</a>
 
-    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="glavni-meni">
-      <span class="visually-hidden">Otvori meni</span>
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+            data-label-open="Open menu" data-label-close="Close menu">
+      <span class="visually-hidden">Open menu</span>
       <span class="site-header__toggle-bar"></span>
       <span class="site-header__toggle-bar"></span>
     </button>
 
-    <nav class="site-nav" id="glavni-meni" aria-label="Glavni meni">
+    <nav class="site-nav" id="main-nav" aria-label="Main menu">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="#prica">Naša priča</a></li>
-        <li><a class="site-nav__link" href="#jelovnik">Jelovnik</a></li>
-        <li><a class="site-nav__link" href="#galerija">Galerija</a></li>
-        <li><a class="site-nav__link" href="#kontakt">Kontakt</a></li>
+        <li><a class="site-nav__link" href="#story">Our story</a></li>
+        <li><a class="site-nav__link" href="#menu">Menu</a></li>
+        <li><a class="site-nav__link" href="#gallery">Gallery</a></li>
+        <li><a class="site-nav__link" href="#contact">Contact</a></li>
       </ul>
-      <a class="btn btn--small" href="#kontakt">Rezervirajte stol</a>
+      <ul class="lang-switch" aria-label="Choose language">
+        <li><a class="lang-switch__link" href="./" hreflang="en" lang="en" title="English" aria-current="page">EN</a></li>
+        <li><a class="lang-switch__link" href="hr/" hreflang="hr" lang="hr" title="Hrvatski">HR</a></li>
+        <li><a class="lang-switch__link" href="de/" hreflang="de" lang="de" title="Deutsch">DE</a></li>
+      </ul>
+      <a class="btn btn--small" href="#contact">Book a table</a>
     </nav>
   </header>
 
-  <main id="sadrzaj">
+  <main id="main">
 
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="hero__media">
         <!-- ZAMIJENI: assets/images/hero.jpg — široka fotografija restorana i vode -->
-        <img class="hero__img" src="assets/images/hero.svg" alt="Restoran Velika ada uz vodu" width="1920" height="1280">
+        <img class="hero__img" src="assets/images/hero.svg" alt="Velika ada restaurant by the water" width="1920" height="1280">
       </div>
 
       <div class="hero__content">
-        <p class="hero__text">Domaća kuhinja u prirodi, uz samu vodu.</p>
+        <p class="hero__text">Home-style cooking in nature, right by the water.</p>
         <div class="hero__actions">
-          <a class="btn" href="#kontakt">Rezervirajte stol</a>
-          <a class="hero__link" href="#prica">Pročitajte kako je sve počelo</a>
+          <a class="btn" href="#contact">Book a table</a>
+          <a class="hero__link" href="#story">Read how it all began</a>
         </div>
       </div>
 
@@ -74,12 +88,12 @@
       - JS računa koliko si odskrolao kroz track (0 → 1) i postavlja --fill na svaku sliku.
       - Svaka nova slika "nadolazi kao voda" odozdo preko prethodne.
       - Vodostaj lijevo pokazuje gdje si u priči.
-      Novo poglavlje = kopiraj jedan <li class="chapter"> i dodaj oznaku u .gauge__labels.
+      Novo poglavlje = kopiraj jedan <li class="chapter">, dodaj oznaku u .gauge__labels i ključeve u locales/*.json.
     -->
-    <section class="story" id="prica" aria-labelledby="prica-naslov">
+    <section class="story" id="story" aria-labelledby="story-heading">
       <div class="story__intro">
-        <h2 class="story__heading" id="prica-naslov">Kako je nastala Velika ada</h2>
-        <p class="story__lead">Svako mjesto ima svoj početak. Ovo je naš — od prvog dana do danas.</p>
+        <h2 class="story__heading" id="story-heading">How Velika ada began</h2>
+        <p class="story__lead">Every place has a beginning. This is ours, from the first day to today.</p>
       </div>
 
       <div class="story__track">
@@ -90,10 +104,10 @@
               <div class="gauge__water"></div>
             </div>
             <ol class="gauge__labels">
-              <li>Početak</li>
-              <li>Prvi gosti</li>
-              <li>Rast</li>
-              <li>Danas</li>
+              <li>Beginning</li>
+              <li>First guests</li>
+              <li>Growing</li>
+              <li>Today</li>
             </ol>
           </div>
 
@@ -105,9 +119,9 @@
                 <span class="chapter__wave" aria-hidden="true"></span>
               </figure>
               <div class="chapter__text">
-                <p class="chapter__label">[godina]</p>
-                <h3 class="chapter__title">Kako je sve počelo</h3>
-                <p>Ovdje ide priča o samom početku: tko je prvi došao na ovo mjesto i zašto baš ovdje, uz vodu. Dopunit ćemo kad prikupiš detalje.</p>
+                <p class="chapter__label">[year]</p>
+                <h3 class="chapter__title">How it all began</h3>
+                <p>This is where the story of the very beginning goes: who came here first and why this spot by the water. We'll fill it in once the details are collected.</p>
               </div>
             </li>
 
@@ -118,9 +132,9 @@
                 <span class="chapter__wave" aria-hidden="true"></span>
               </figure>
               <div class="chapter__text">
-                <p class="chapter__label">[godina]</p>
-                <h3 class="chapter__title">Prvi stolovi uz vodu</h3>
-                <p>Ovdje ide priča o prvim gostima: kako su saznali za vas, šta se prvo kuhalo i kako je izgledao prvi dan.</p>
+                <p class="chapter__label">[year]</p>
+                <h3 class="chapter__title">The first tables by the water</h3>
+                <p>This is where the story of the first guests goes: how they found out about the place, what was cooked first and what the first day looked like.</p>
               </div>
             </li>
 
@@ -131,9 +145,9 @@
                 <span class="chapter__wave" aria-hidden="true"></span>
               </figure>
               <div class="chapter__text">
-                <p class="chapter__label">[godina]</p>
-                <h3 class="chapter__title">Mjesto se širi</h3>
-                <p>Ovdje ide priča o tome kako je restoran rastao: nova terasa, nova jela, ljudi koji su postali dio ekipe.</p>
+                <p class="chapter__label">[year]</p>
+                <h3 class="chapter__title">The place grows</h3>
+                <p>This is where the story of how the restaurant grew goes: a new terrace, new dishes, people who became part of the team.</p>
               </div>
             </li>
 
@@ -144,9 +158,9 @@
                 <span class="chapter__wave" aria-hidden="true"></span>
               </figure>
               <div class="chapter__text">
-                <p class="chapter__label">Danas</p>
-                <h3 class="chapter__title">Velika ada danas</h3>
-                <p>Ovdje ide kako restoran izgleda danas i po čemu ga gosti pamte.</p>
+                <p class="chapter__label">Today</p>
+                <h3 class="chapter__title">Velika ada today</h3>
+                <p>This is where we describe the restaurant today and what guests remember it for.</p>
               </div>
             </li>
           </ol>
@@ -156,83 +170,83 @@
     </section>
 
     <!-- ============ JELOVNIK ============ -->
-    <section class="menu" id="jelovnik" aria-labelledby="jelovnik-naslov">
+    <section class="menu" id="menu" aria-labelledby="menu-heading">
       <div class="menu__head">
-        <h2 class="menu__heading" id="jelovnik-naslov">Jelovnik</h2>
-        <p class="menu__lead">Izbor iz naše kuhinje. Puni jelovnik i dnevnu ponudu pitajte konobara.</p>
+        <h2 class="menu__heading" id="menu-heading">Menu</h2>
+        <p class="menu__lead">A selection from our kitchen. Ask your server for the full menu and today's specials.</p>
       </div>
 
-      <!-- ZAMIJENI: stvarna jela i cijene -->
+      <!-- ZAMIJENI: stvarna jela i cijene (u locales/*.json dodaj ključeve za svako jelo) -->
       <div class="menu__columns">
         <div class="menu__group">
-          <h3 class="menu__group-title">Iz rijeke</h3>
+          <h3 class="menu__group-title">From the river</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
           </ul>
         </div>
         <div class="menu__group">
-          <h3 class="menu__group-title">S roštilja</h3>
+          <h3 class="menu__group-title">From the grill</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
           </ul>
         </div>
         <div class="menu__group">
-          <h3 class="menu__group-title">Domaća kuhinja</h3>
+          <h3 class="menu__group-title">Home cooking</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ============ GALERIJA ============ -->
-    <section class="gallery" id="galerija" aria-labelledby="galerija-naslov">
+    <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
       <div class="gallery__head">
-        <h2 class="gallery__heading" id="galerija-naslov">Galerija</h2>
+        <h2 class="gallery__heading" id="gallery-heading">Gallery</h2>
         <div class="gallery__controls">
-          <button class="gallery__btn" type="button" data-gallery="prev" aria-label="Prethodna slika">‹</button>
-          <button class="gallery__btn" type="button" data-gallery="next" aria-label="Sljedeća slika">›</button>
+          <button class="gallery__btn" type="button" data-gallery="prev" aria-label="Previous photo">‹</button>
+          <button class="gallery__btn" type="button" data-gallery="next" aria-label="Next photo">›</button>
         </div>
       </div>
 
       <!-- ZAMIJENI: assets/images/galerija-1.jpg … galerija-6.jpg -->
-      <ul class="gallery__strip" tabindex="0" aria-label="Fotografije restorana">
-        <li class="gallery__item"><img src="assets/images/galerija-1.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
-        <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-2.svg" alt="Opis fotografije" width="1400" height="1000" loading="lazy"></li>
-        <li class="gallery__item"><img src="assets/images/galerija-3.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
-        <li class="gallery__item"><img src="assets/images/galerija-4.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
-        <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-5.svg" alt="Opis fotografije" width="1400" height="1000" loading="lazy"></li>
-        <li class="gallery__item"><img src="assets/images/galerija-6.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
+      <ul class="gallery__strip" tabindex="0" aria-label="Photos of the restaurant">
+        <li class="gallery__item"><img src="assets/images/galerija-1.svg" alt="Photo description" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-2.svg" alt="Photo description" width="1400" height="1000" loading="lazy"></li>
+        <li class="gallery__item"><img src="assets/images/galerija-3.svg" alt="Photo description" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item"><img src="assets/images/galerija-4.svg" alt="Photo description" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-5.svg" alt="Photo description" width="1400" height="1000" loading="lazy"></li>
+        <li class="gallery__item"><img src="assets/images/galerija-6.svg" alt="Photo description" width="900" height="1100" loading="lazy"></li>
       </ul>
     </section>
 
     <!-- ============ KONTAKT ============ -->
-    <section class="contact" id="kontakt" aria-labelledby="kontakt-naslov">
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
       <div class="contact__inner">
         <div class="contact__info">
-          <h2 class="contact__heading" id="kontakt-naslov">Dođite na adu</h2>
-          <p class="contact__lead">Za veće grupe i proslave preporučujemo rezervaciju dan ranije.</p>
+          <h2 class="contact__heading" id="contact-heading">Visit us by the water</h2>
+          <p class="contact__lead">For larger groups and celebrations, we recommend booking a day ahead.</p>
 
           <!-- ZAMIJENI: pravi broj telefona (format +387…) -->
-          <a class="btn btn--light" href="tel:+38700000000">Nazovite za rezervaciju</a>
+          <a class="btn btn--light" href="tel:+38700000000">Call to book</a>
 
           <dl class="contact__details">
             <div class="contact__row">
-              <dt>Adresa</dt>
-              <dd>[Ulica i broj]<br>[Mjesto], Bosna i Hercegovina</dd>
+              <dt>Address</dt>
+              <dd>[Street and number]<br>[Town], Bosnia and Herzegovina</dd>
             </div>
             <div class="contact__row">
-              <dt>Radno vrijeme</dt>
-              <dd>Pon – Pet: [00–00]<br>Sub – Ned: [00–00]</dd>
+              <dt>Opening hours</dt>
+              <dd>Mon – Fri: [00–00]<br>Sat – Sun: [00–00]</dd>
             </div>
             <div class="contact__row">
-              <dt>Telefon</dt>
+              <dt>Phone</dt>
               <dd><a href="tel:+38700000000">+387 00 000 000</a></dd>
             </div>
           </dl>
@@ -240,7 +254,7 @@
 
         <!-- ZAMIJENI: Google Maps embed (Share → Embed a map → kopiraj <iframe>) -->
         <div class="contact__map">
-          <p>Ovdje ide karta s lokacijom.</p>
+          <p>The location map goes here.</p>
         </div>
       </div>
     </section>
@@ -252,7 +266,7 @@
       <li><a href="#">Instagram</a></li>
       <li><a href="#">Facebook</a></li>
     </ul>
-    <p class="site-footer__copy">© <span data-year></span> Restoran Velika ada</p>
+    <p class="site-footer__copy">© <span data-year></span> Velika ada Restaurant</p>
   </footer>
 </body>
 </html>

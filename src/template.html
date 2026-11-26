@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <meta name="theme-color" content="#23291F">
+  <meta property="og:title" content="{{meta.title}}">
+  <meta property="og:description" content="{{meta.description}}">
+  <meta property="og:locale" content="{{meta.ogLocale}}">
+{{hreflang}}
+
+  <!-- Kad se JS učita, "no-js" postaje "js". CSS koristi ovo da sakrije stvari samo ako će ih JS kasnije prikazati. -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{base}}css/style.css">
+  <script src="{{base}}js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{{a11y.skip}}</a>
+
+  <!-- ============ ZAGLAVLJE ============ -->
+  <header class="site-header">
+    <a class="site-header__logo" href="{{home}}">Velika ada</a>
+
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+            data-label-open="{{a11y.menuOpen}}" data-label-close="{{a11y.menuClose}}">
+      <span class="visually-hidden">{{a11y.menuOpen}}</span>
+      <span class="site-header__toggle-bar"></span>
+      <span class="site-header__toggle-bar"></span>
+    </button>
+
+    <nav class="site-nav" id="main-nav" aria-label="{{a11y.navLabel}}">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="#story">{{nav.story}}</a></li>
+        <li><a class="site-nav__link" href="#menu">{{nav.menu}}</a></li>
+        <li><a class="site-nav__link" href="#gallery">{{nav.gallery}}</a></li>
+        <li><a class="site-nav__link" href="#contact">{{nav.contact}}</a></li>
+      </ul>
+{{langSwitch}}
+      <a class="btn btn--small" href="#contact">{{cta.book}}</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__media">
+        <!-- ZAMIJENI: assets/images/hero.jpg — široka fotografija restorana i vode -->
+        <img class="hero__img" src="{{base}}assets/images/hero.svg" alt="{{hero.alt}}" width="1920" height="1280">
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__text">{{hero.text}}</p>
+        <div class="hero__actions">
+          <a class="btn" href="#contact">{{cta.book}}</a>
+          <a class="hero__link" href="#story">{{hero.storyLink}}</a>
+        </div>
+      </div>
+
+      <!-- Naziv stoji na liniji vode, a ispod njega je njegov odraz -->
+      <div class="hero__waterline">
+        <h1 class="hero__title">Velika ada</h1>
+        <div class="hero__under" aria-hidden="true">
+          <p class="hero__reflection">Velika ada</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIČA (scroll animacija) ============ -->
+    <!--
+      Kako radi:
+      - Na desktopu je .story__track visok (broj poglavlja × 100vh), a .story__stage je "sticky" i stoji na ekranu.
+      - JS računa koliko si odskrolao kroz track (0 → 1) i postavlja --fill na svaku sliku.
+      - Svaka nova slika "nadolazi kao voda" odozdo preko prethodne.
+      - Vodostaj lijevo pokazuje gdje si u priči.
+      Novo poglavlje = kopiraj jedan <li class="chapter">, dodaj oznaku u .gauge__labels i ključeve u locales/*.json.
+    -->
+    <section class="story" id="story" aria-labelledby="story-heading">
+      <div class="story__intro">
+        <h2 class="story__heading" id="story-heading">{{story.heading}}</h2>
+        <p class="story__lead">{{story.lead}}</p>
+      </div>
+
+      <div class="story__track">
+        <div class="story__stage">
+
+          <div class="gauge" aria-hidden="true">
+            <div class="gauge__staff">
+              <div class="gauge__water"></div>
+            </div>
+            <ol class="gauge__labels">
+              <li>{{story.c1.gauge}}</li>
+              <li>{{story.c2.gauge}}</li>
+              <li>{{story.c3.gauge}}</li>
+              <li>{{story.c4.gauge}}</li>
+            </ol>
+          </div>
+
+          <ol class="story__chapters">
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-1.jpg -->
+                <img class="chapter__img" src="{{base}}assets/images/prica-1.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">{{story.c1.label}}</p>
+                <h3 class="chapter__title">{{story.c1.title}}</h3>
+                <p>{{story.c1.text}}</p>
+              </div>
+            </li>
+
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-2.jpg -->
+                <img class="chapter__img" src="{{base}}assets/images/prica-2.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">{{story.c2.label}}</p>
+                <h3 class="chapter__title">{{story.c2.title}}</h3>
+                <p>{{story.c2.text}}</p>
+              </div>
+            </li>
+
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-3.jpg -->
+                <img class="chapter__img" src="{{base}}assets/images/prica-3.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">{{story.c3.label}}</p>
+                <h3 class="chapter__title">{{story.c3.title}}</h3>
+                <p>{{story.c3.text}}</p>
+              </div>
+            </li>
+
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-4.jpg -->
+                <img class="chapter__img" src="{{base}}assets/images/prica-4.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">{{story.c4.label}}</p>
+                <h3 class="chapter__title">{{story.c4.title}}</h3>
+                <p>{{story.c4.text}}</p>
+              </div>
+            </li>
+          </ol>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JELOVNIK ============ -->
+    <section class="menu" id="menu" aria-labelledby="menu-heading">
+      <div class="menu__head">
+        <h2 class="menu__heading" id="menu-heading">{{menu.heading}}</h2>
+        <p class="menu__lead">{{menu.lead}}</p>
+      </div>
+
+      <!-- ZAMIJENI: stvarna jela i cijene (u locales/*.json dodaj ključeve za svako jelo) -->
+      <div class="menu__columns">
+        <div class="menu__group">
+          <h3 class="menu__group-title">{{menu.group1}}</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">{{menu.group2}}</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">{{menu.group3}}</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIJA ============ -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+      <div class="gallery__head">
+        <h2 class="gallery__heading" id="gallery-heading">{{gallery.heading}}</h2>
+        <div class="gallery__controls">
+          <button class="gallery__btn" type="button" data-gallery="prev" aria-label="{{gallery.prev}}">‹</button>
+          <button class="gallery__btn" type="button" data-gallery="next" aria-label="{{gallery.next}}">›</button>
+        </div>
+      </div>
+
+      <!-- ZAMIJENI: assets/images/galerija-1.jpg … galerija-6.jpg -->
+      <ul class="gallery__strip" tabindex="0" aria-label="{{gallery.label}}">
+        <li class="gallery__item"><img src="{{base}}assets/images/galerija-1.svg" alt="{{gallery.alt}}" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item gallery__item--wide"><img src="{{base}}assets/images/galerija-2.svg" alt="{{gallery.alt}}" width="1400" height="1000" loading="lazy"></li>
+        <li class="gallery__item"><img src="{{base}}assets/images/galerija-3.svg" alt="{{gallery.alt}}" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item"><img src="{{base}}assets/images/galerija-4.svg" alt="{{gallery.alt}}" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item gallery__item--wide"><img src="{{base}}assets/images/galerija-5.svg" alt="{{gallery.alt}}" width="1400" height="1000" loading="lazy"></li>
+        <li class="gallery__item"><img src="{{base}}assets/images/galerija-6.svg" alt="{{gallery.alt}}" width="900" height="1100" loading="lazy"></li>
+      </ul>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="contact__inner">
+        <div class="contact__info">
+          <h2 class="contact__heading" id="contact-heading">{{contact.heading}}</h2>
+          <p class="contact__lead">{{contact.lead}}</p>
+
+          <!-- ZAMIJENI: pravi broj telefona (format +387…) -->
+          <a class="btn btn--light" href="tel:+38700000000">{{contact.call}}</a>
+
+          <dl class="contact__details">
+            <div class="contact__row">
+              <dt>{{contact.addressLabel}}</dt>
+              <dd>{{contact.address}}</dd>
+            </div>
+            <div class="contact__row">
+              <dt>{{contact.hoursLabel}}</dt>
+              <dd>{{contact.hours}}</dd>
+            </div>
+            <div class="contact__row">
+              <dt>{{contact.phoneLabel}}</dt>
+              <dd><a href="tel:+38700000000">+387 00 000 000</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- ZAMIJENI: Google Maps embed (Share → Embed a map → kopiraj <iframe>) -->
+        <div class="contact__map">
+          <p>{{contact.map}}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__name">Velika ada</p>
+    <ul class="site-footer__links">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+    </ul>
+    <p class="site-footer__copy">© <span data-year></span> {{footer.copy}}</p>
+  </footer>
+</body>
+</html>

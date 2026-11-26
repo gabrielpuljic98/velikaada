@@ -20,7 +20,8 @@ const nav = document.querySelector('.site-nav');
 
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.querySelector('.visually-hidden').textContent = open ? 'Zatvori meni' : 'Otvori meni';
+  // Tekst dolazi iz HTML-a (data-label-*) da bude na jeziku stranice
+  toggle.querySelector('.visually-hidden').textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
   nav.classList.toggle('is-open', open);
   document.body.style.overflow = open ? 'hidden' : '';
 }
@@ -133,6 +134,14 @@ document.querySelectorAll('[data-gallery]').forEach((btn) => {
       left: btn.dataset.gallery === 'next' ? step : -step,
       behavior: reducedMotion.matches ? 'auto' : 'smooth',
     });
+  });
+});
+
+/* ---------- Izbor jezika: ostani na istoj sekciji ---------- */
+// Ako si na #menu i promijeniš jezik, nova stranica se otvori isto na #menu
+document.querySelectorAll('.lang-switch__link').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (location.hash) link.hash = location.hash;
   });
 });
 

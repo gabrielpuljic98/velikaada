@@ -1,0 +1,83 @@
+{
+  "_language": { "code": "de", "short": "DE", "name": "Deutsch" },
+  "meta": {
+    "title": "Velika ada – Restaurant am Wasser",
+    "description": "Restaurant Velika ada – hausgemachte Küche mitten in der Natur, direkt am Wasser.",
+    "ogLocale": "de_DE"
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "navLabel": "Hauptmenü",
+    "langLabel": "Sprache wählen"
+  },
+  "nav": {
+    "story": "Unsere Geschichte",
+    "menu": "Speisekarte",
+    "gallery": "Galerie",
+    "contact": "Kontakt"
+  },
+  "cta": { "book": "Tisch reservieren" },
+  "hero": {
+    "alt": "Restaurant Velika ada am Wasser",
+    "text": "Hausgemachte Küche mitten in der Natur, direkt am Wasser.",
+    "storyLink": "Lesen Sie, wie alles begann"
+  },
+  "story": {
+    "heading": "Wie Velika ada entstand",
+    "lead": "Jeder Ort hat seinen Anfang. Das ist unserer, vom ersten Tag bis heute.",
+    "c1": {
+      "gauge": "Anfang",
+      "label": "[Jahr]",
+      "title": "Wie alles begann",
+      "text": "Hier steht die Geschichte des Anfangs: wer als Erster hierher kam und warum gerade an diesen Ort am Wasser. Wird ergänzt, sobald die Details gesammelt sind."
+    },
+    "c2": {
+      "gauge": "Erste Gäste",
+      "label": "[Jahr]",
+      "title": "Die ersten Tische am Wasser",
+      "text": "Hier steht die Geschichte der ersten Gäste: wie sie von uns erfahren haben, was zuerst gekocht wurde und wie der erste Tag aussah."
+    },
+    "c3": {
+      "gauge": "Wachstum",
+      "label": "[Jahr]",
+      "title": "Der Ort wächst",
+      "text": "Hier steht, wie das Restaurant gewachsen ist: eine neue Terrasse, neue Gerichte, Menschen, die Teil des Teams wurden."
+    },
+    "c4": {
+      "gauge": "Heute",
+      "label": "Heute",
+      "title": "Velika ada heute",
+      "text": "Hier steht, wie das Restaurant heute aussieht und wofür unsere Gäste es in Erinnerung behalten."
+    }
+  },
+  "menu": {
+    "heading": "Speisekarte",
+    "lead": "Eine Auswahl aus unserer Küche. Die vollständige Karte und das Tagesangebot erhalten Sie bei unserem Service.",
+    "group1": "Aus dem Fluss",
+    "group2": "Vom Grill",
+    "group3": "Hausmannskost",
+    "dishName": "Name des Gerichts",
+    "dishDesc": "Kurzbeschreibung: Hauptzutaten und Zubereitung."
+  },
+  "gallery": {
+    "heading": "Galerie",
+    "prev": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "label": "Fotos des Restaurants",
+    "alt": "Bildbeschreibung"
+  },
+  "contact": {
+    "heading": "Besuchen Sie uns am Wasser",
+    "lead": "Für größere Gruppen und Feiern empfehlen wir, einen Tag im Voraus zu reservieren.",
+    "call": "Zum Reservieren anrufen",
+    "addressLabel": "Adresse",
+    "address": "[Straße und Hausnummer]<br>[Ort], Bosnien und Herzegowina",
+    "hoursLabel": "Öffnungszeiten",
+    "hours": "Mo – Fr: [00–00]<br>Sa – So: [00–00]",
+    "phoneLabel": "Telefon",
+    "map": "Hier erscheint die Karte mit unserem Standort."
+  },
+  "footer": { "copy": "Restaurant Velika ada" }
+}

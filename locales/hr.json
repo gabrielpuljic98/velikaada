@@ -1,0 +1,83 @@
+{
+  "_language": { "code": "hr", "short": "HR", "name": "Hrvatski" },
+  "meta": {
+    "title": "Velika ada — restoran uz vodu",
+    "description": "Restoran Velika ada — domaća kuhinja u prirodi, uz samu vodu.",
+    "ogLocale": "hr_HR"
+  },
+  "a11y": {
+    "skip": "Preskoči na sadržaj",
+    "menuOpen": "Otvori izbornik",
+    "menuClose": "Zatvori izbornik",
+    "navLabel": "Glavni izbornik",
+    "langLabel": "Odaberite jezik"
+  },
+  "nav": {
+    "story": "Naša priča",
+    "menu": "Jelovnik",
+    "gallery": "Galerija",
+    "contact": "Kontakt"
+  },
+  "cta": { "book": "Rezervirajte stol" },
+  "hero": {
+    "alt": "Restoran Velika ada uz vodu",
+    "text": "Domaća kuhinja u prirodi, uz samu vodu.",
+    "storyLink": "Pročitajte kako je sve počelo"
+  },
+  "story": {
+    "heading": "Kako je nastala Velika ada",
+    "lead": "Svako mjesto ima svoj početak. Ovo je naš, od prvog dana do danas.",
+    "c1": {
+      "gauge": "Početak",
+      "label": "[godina]",
+      "title": "Kako je sve počelo",
+      "text": "Ovdje ide priča o samom početku: tko je prvi došao na ovo mjesto i zašto baš ovdje, uz vodu. Dopunit ćemo kad prikupiš detalje."
+    },
+    "c2": {
+      "gauge": "Prvi gosti",
+      "label": "[godina]",
+      "title": "Prvi stolovi uz vodu",
+      "text": "Ovdje ide priča o prvim gostima: kako su saznali za vas, što se prvo kuhalo i kako je izgledao prvi dan."
+    },
+    "c3": {
+      "gauge": "Rast",
+      "label": "[godina]",
+      "title": "Mjesto se širi",
+      "text": "Ovdje ide priča o tome kako je restoran rastao: nova terasa, nova jela, ljudi koji su postali dio ekipe."
+    },
+    "c4": {
+      "gauge": "Danas",
+      "label": "Danas",
+      "title": "Velika ada danas",
+      "text": "Ovdje ide kako restoran izgleda danas i po čemu ga gosti pamte."
+    }
+  },
+  "menu": {
+    "heading": "Jelovnik",
+    "lead": "Izbor iz naše kuhinje. Cijeli jelovnik i dnevnu ponudu pitajte konobara.",
+    "group1": "Iz rijeke",
+    "group2": "S roštilja",
+    "group3": "Domaća kuhinja",
+    "dishName": "Naziv jela",
+    "dishDesc": "Kratak opis: glavni sastojci i način pripreme."
+  },
+  "gallery": {
+    "heading": "Galerija",
+    "prev": "Prethodna fotografija",
+    "next": "Sljedeća fotografija",
+    "label": "Fotografije restorana",
+    "alt": "Opis fotografije"
+  },
+  "contact": {
+    "heading": "Dođite na adu",
+    "lead": "Za veće grupe i proslave preporučujemo rezervaciju dan ranije.",
+    "call": "Nazovite za rezervaciju",
+    "addressLabel": "Adresa",
+    "address": "[Ulica i broj]<br>[Mjesto], Bosna i Hercegovina",
+    "hoursLabel": "Radno vrijeme",
+    "hours": "Pon – Pet: [00–00]<br>Sub – Ned: [00–00]",
+    "phoneLabel": "Telefon",
+    "map": "Ovdje ide karta s lokacijom."
+  },
+  "footer": { "copy": "Restoran Velika ada" }
+}
