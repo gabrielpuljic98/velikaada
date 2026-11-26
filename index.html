@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="hr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velika ada — restoran uz vodu</title>
+  <meta name="description" content="Restoran Velika ada — domaća kuhinja u prirodi, uz samu vodu.">
+  <meta name="theme-color" content="#23291F">
+
+  <!-- Kad se JS učita, "no-js" postaje "js". CSS koristi ovo da sakrije stvari samo ako će ih JS kasnije prikazati. -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+
+  <!-- ============ ZAGLAVLJE ============ -->
+  <header class="site-header">
+    <a class="site-header__logo" href="#">Velika ada</a>
+
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="glavni-meni">
+      <span class="visually-hidden">Otvori meni</span>
+      <span class="site-header__toggle-bar"></span>
+      <span class="site-header__toggle-bar"></span>
+    </button>
+
+    <nav class="site-nav" id="glavni-meni" aria-label="Glavni meni">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="#prica">Naša priča</a></li>
+        <li><a class="site-nav__link" href="#jelovnik">Jelovnik</a></li>
+        <li><a class="site-nav__link" href="#galerija">Galerija</a></li>
+        <li><a class="site-nav__link" href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a class="btn btn--small" href="#kontakt">Rezervirajte stol</a>
+    </nav>
+  </header>
+
+  <main id="sadrzaj">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__media">
+        <!-- ZAMIJENI: assets/images/hero.jpg — široka fotografija restorana i vode -->
+        <img class="hero__img" src="assets/images/hero.svg" alt="Restoran Velika ada uz vodu" width="1920" height="1280">
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__text">Domaća kuhinja u prirodi, uz samu vodu.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#kontakt">Rezervirajte stol</a>
+          <a class="hero__link" href="#prica">Pročitajte kako je sve počelo</a>
+        </div>
+      </div>
+
+      <!-- Naziv stoji na liniji vode, a ispod njega je njegov odraz -->
+      <div class="hero__waterline">
+        <h1 class="hero__title">Velika ada</h1>
+        <div class="hero__under" aria-hidden="true">
+          <p class="hero__reflection">Velika ada</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIČA (scroll animacija) ============ -->
+    <!--
+      Kako radi:
+      - Na desktopu je .story__track visok (broj poglavlja × 100vh), a .story__stage je "sticky" i stoji na ekranu.
+      - JS računa koliko si odskrolao kroz track (0 → 1) i postavlja --fill na svaku sliku.
+      - Svaka nova slika "nadolazi kao voda" odozdo preko prethodne.
+      - Vodostaj lijevo pokazuje gdje si u priči.
+      Novo poglavlje = kopiraj jedan <li class="chapter"> i dodaj oznaku u .gauge__labels.
+    -->
+    <section class="story" id="prica" aria-labelledby="prica-naslov">
+      <div class="story__intro">
+        <h2 class="story__heading" id="prica-naslov">Kako je nastala Velika ada</h2>
+        <p class="story__lead">Svako mjesto ima svoj početak. Ovo je naš — od prvog dana do danas.</p>
+      </div>
+
+      <div class="story__track">
+        <div class="story__stage">
+
+          <div class="gauge" aria-hidden="true">
+            <div class="gauge__staff">
+              <div class="gauge__water"></div>
+            </div>
+            <ol class="gauge__labels">
+              <li>Početak</li>
+              <li>Prvi gosti</li>
+              <li>Rast</li>
+              <li>Danas</li>
+            </ol>
+          </div>
+
+          <ol class="story__chapters">
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-1.jpg -->
+                <img class="chapter__img" src="assets/images/prica-1.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">[godina]</p>
+                <h3 class="chapter__title">Kako je sve počelo</h3>
+                <p>Ovdje ide priča o samom početku: tko je prvi došao na ovo mjesto i zašto baš ovdje, uz vodu. Dopunit ćemo kad prikupiš detalje.</p>
+              </div>
+            </li>
+
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-2.jpg -->
+                <img class="chapter__img" src="assets/images/prica-2.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">[godina]</p>
+                <h3 class="chapter__title">Prvi stolovi uz vodu</h3>
+                <p>Ovdje ide priča o prvim gostima: kako su saznali za vas, šta se prvo kuhalo i kako je izgledao prvi dan.</p>
+              </div>
+            </li>
+
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-3.jpg -->
+                <img class="chapter__img" src="assets/images/prica-3.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">[godina]</p>
+                <h3 class="chapter__title">Mjesto se širi</h3>
+                <p>Ovdje ide priča o tome kako je restoran rastao: nova terasa, nova jela, ljudi koji su postali dio ekipe.</p>
+              </div>
+            </li>
+
+            <li class="chapter">
+              <figure class="chapter__figure">
+                <!-- ZAMIJENI: assets/images/prica-4.jpg -->
+                <img class="chapter__img" src="assets/images/prica-4.svg" alt="" width="1200" height="1500" loading="lazy">
+                <span class="chapter__wave" aria-hidden="true"></span>
+              </figure>
+              <div class="chapter__text">
+                <p class="chapter__label">Danas</p>
+                <h3 class="chapter__title">Velika ada danas</h3>
+                <p>Ovdje ide kako restoran izgleda danas i po čemu ga gosti pamte.</p>
+              </div>
+            </li>
+          </ol>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JELOVNIK ============ -->
+    <section class="menu" id="jelovnik" aria-labelledby="jelovnik-naslov">
+      <div class="menu__head">
+        <h2 class="menu__heading" id="jelovnik-naslov">Jelovnik</h2>
+        <p class="menu__lead">Izbor iz naše kuhinje. Puni jelovnik i dnevnu ponudu pitajte konobara.</p>
+      </div>
+
+      <!-- ZAMIJENI: stvarna jela i cijene -->
+      <div class="menu__columns">
+        <div class="menu__group">
+          <h3 class="menu__group-title">Iz rijeke</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">S roštilja</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Domaća kuhinja</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIJA ============ -->
+    <section class="gallery" id="galerija" aria-labelledby="galerija-naslov">
+      <div class="gallery__head">
+        <h2 class="gallery__heading" id="galerija-naslov">Galerija</h2>
+        <div class="gallery__controls">
+          <button class="gallery__btn" type="button" data-gallery="prev" aria-label="Prethodna slika">‹</button>
+          <button class="gallery__btn" type="button" data-gallery="next" aria-label="Sljedeća slika">›</button>
+        </div>
+      </div>
+
+      <!-- ZAMIJENI: assets/images/galerija-1.jpg … galerija-6.jpg -->
+      <ul class="gallery__strip" tabindex="0" aria-label="Fotografije restorana">
+        <li class="gallery__item"><img src="assets/images/galerija-1.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-2.svg" alt="Opis fotografije" width="1400" height="1000" loading="lazy"></li>
+        <li class="gallery__item"><img src="assets/images/galerija-3.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item"><img src="assets/images/galerija-4.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
+        <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-5.svg" alt="Opis fotografije" width="1400" height="1000" loading="lazy"></li>
+        <li class="gallery__item"><img src="assets/images/galerija-6.svg" alt="Opis fotografije" width="900" height="1100" loading="lazy"></li>
+      </ul>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="contact" id="kontakt" aria-labelledby="kontakt-naslov">
+      <div class="contact__inner">
+        <div class="contact__info">
+          <h2 class="contact__heading" id="kontakt-naslov">Dođite na adu</h2>
+          <p class="contact__lead">Za veće grupe i proslave preporučujemo rezervaciju dan ranije.</p>
+
+          <!-- ZAMIJENI: pravi broj telefona (format +387…) -->
+          <a class="btn btn--light" href="tel:+38700000000">Nazovite za rezervaciju</a>
+
+          <dl class="contact__details">
+            <div class="contact__row">
+              <dt>Adresa</dt>
+              <dd>[Ulica i broj]<br>[Mjesto], Bosna i Hercegovina</dd>
+            </div>
+            <div class="contact__row">
+              <dt>Radno vrijeme</dt>
+              <dd>Pon – Pet: [00–00]<br>Sub – Ned: [00–00]</dd>
+            </div>
+            <div class="contact__row">
+              <dt>Telefon</dt>
+              <dd><a href="tel:+38700000000">+387 00 000 000</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- ZAMIJENI: Google Maps embed (Share → Embed a map → kopiraj <iframe>) -->
+        <div class="contact__map">
+          <p>Ovdje ide karta s lokacijom.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__name">Velika ada</p>
+    <ul class="site-footer__links">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+    </ul>
+    <p class="site-footer__copy">© <span data-year></span> Restoran Velika ada</p>
+  </footer>
+</body>
+</html>

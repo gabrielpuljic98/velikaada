@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1280" viewBox="0 0 1920 1280">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9CDB0"/><stop offset="1" stop-color="#E6E1D3"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6E66"/><stop offset="1" stop-color="#2F3A33"/></linearGradient></defs>
+<rect width="1920" height="1280" fill="url(#s)"/>
+<path d="M0 704.0 C 384.0 550.4, 672.0 678.4, 1056.0 576.0 S 1632.0 652.8, 1920 524.8 V 870.4000000000001 H 0 Z" fill="#7C8C7A"/>
+<path d="M0 780.8 C 576.0 704.0, 1152.0 806.4, 1920 729.6 V 870.4000000000001 H 0 Z" fill="#4F5D3A"/>
+<rect y="870.4000000000001" width="1920" height="409.5999999999999" fill="url(#w)"/>
+<g stroke="#E6E1D3" stroke-opacity=".35" stroke-width="2" fill="none">
+<path d="M192.0 947.2 h480.0"/><path d="M960.0 998.4000000000001 h576.0"/><path d="M384.0 1088.0 h384.0"/></g>
+<text x="50%" y="384.0" text-anchor="middle" font-family="sans-serif" font-size="48" fill="#23291F" fill-opacity=".55">Fotografija: restoran i voda (hero.jpg)</text>
+</svg>
