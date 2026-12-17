@@ -116,21 +116,40 @@ a { color: inherit; }
   box-shadow: 0 1px 0 rgba(28, 72, 55, 0.12);
 }
 
+/* Logo u zaglavlju: drvo + natpis. Oba SVG-a su CSS maske, pa preuzimaju boju teksta
+   (krem preko fotografije, zelena kad zaglavlje dobije pozadinu) */
 .site-header__logo {
   position: relative;
   z-index: 2;
-  display: block;
-  width: 10.5rem;
-  aspect-ratio: 985 / 112;
-  /* SVG služi kao maska, pa logo poprima boju teksta (krem ili zelena) */
-  background: currentColor;
-  -webkit-mask: url("../assets/logo/wordmark.svg") center / contain no-repeat;
-          mask: url("../assets/logo/wordmark.svg") center / contain no-repeat;
-  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
 }
-/* Dok je veliki logo u heroju vidljiv, mali u zaglavlju bi bio duplikat */
-.js .site-header:not(.is-solid) .site-header__logo { opacity: 0; }
-.js .site-header:has(.site-nav.is-open) .site-header__logo { opacity: 1; }
+.site-header__mark,
+.site-header__word {
+  display: block;
+  background: currentColor;
+  -webkit-mask-position: center;      mask-position: center;
+  -webkit-mask-size: contain;         mask-size: contain;
+  -webkit-mask-repeat: no-repeat;     mask-repeat: no-repeat;
+}
+.site-header__mark {
+  width: 3.4rem;
+  aspect-ratio: 871 / 541;
+  -webkit-mask-image: url("../assets/logo/mark.svg");
+          mask-image: url("../assets/logo/mark.svg");
+}
+.site-header__word {
+  width: 9.5rem;
+  aspect-ratio: 985 / 112;
+  -webkit-mask-image: url("../assets/logo/wordmark.svg");
+          mask-image: url("../assets/logo/wordmark.svg");
+}
+@media (max-width: 420px) {
+  .site-header__mark { width: 2.8rem; }
+  .site-header__word { width: 7.75rem; }
+}
 
 .site-nav { display: flex; align-items: center; gap: var(--space-md); }
 .site-nav__list { display: flex; gap: var(--space-md); }
@@ -236,7 +255,7 @@ a { color: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(28, 72, 55, 0.55) 0%, rgba(28, 72, 55, 0.45) 45%, rgba(28, 72, 55, 0.85) 100%);
+  background: linear-gradient(to bottom, rgba(16, 36, 28, 0.45) 0%, rgba(16, 36, 28, 0.28) 35%, rgba(16, 36, 28, 0.4) 60%, rgba(16, 36, 28, 0.85) 100%);
 }
 
 .hero__content {
@@ -253,7 +272,7 @@ a { color: inherit; }
 .hero__logo {
   width: min(34rem, 82vw);
   height: auto;
-  filter: drop-shadow(0 2px 18px rgba(28, 72, 55, 0.45));
+  filter: drop-shadow(0 2px 14px rgba(16, 36, 28, 0.6));
 }
 .hero__text {
   font-size: var(--fs-md);
@@ -494,8 +513,10 @@ a { color: inherit; }
   gap: var(--space-sm);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  padding: 0 var(--gutter) var(--space-sm);
+  /* poravnato s naslovom: rub sadržaja, a ne rub ekrana */
+  --strip-edge: max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+  scroll-padding-inline: var(--strip-edge);
+  padding: 0 var(--strip-edge) var(--space-sm);
   scrollbar-width: thin;
   scrollbar-color: var(--reed) transparent;
 }

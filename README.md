@@ -74,22 +74,23 @@ Na mobitelu i kad korisnik u sistemu uključi smanjene animacije (*reduce motion
 
 **Dodavanje poglavlja:** kopiraj jedan `<li class="chapter">` u `index.html` i dodaj oznaku u `.gauge__labels`. JS sam prepozna broj poglavlja.
 
-## Zamjena slika
+## Fotografije
 
-Svako mjesto za sliku u `index.html` ima komentar `<!-- ZAMIJENI: ... -->`.
+Fotografije su u `assets/images/` kao WebP, svaka u dvije veličine (browser sam bira manju za mobitel):
 
-| Fajl | Za šta | Preporuka |
-|---|---|---|
-| `hero.jpg` | glavna fotografija (restoran + voda) | vodoravna, min. 2000 px širine |
-| `prica-1.jpg` … `prica-4.jpg` | poglavlja priče | uspravne 4:5, ~1200×1500 |
-| `galerija-1.jpg` … | galerija | mješavina uspravnih i vodoravnih |
+| Fajl | Gdje |
+|---|---|
+| `hero-terasa-1200/2400.webp` | hero |
+| `galerija-vrt/odozgo/livada/slikari-800/1600.webp` | galerija |
+| `prica-1.svg` … `prica-4.svg` | **još placeholderi**, za priču |
 
-Prije uploada slike kompresuj (npr. [squoosh.app](https://squoosh.app), format WebP ili JPG ~80%). Ukupno bi trebalo ostati ispod ~300 KB po slici.
+Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, smanjivanje i brisanje EXIF podataka (model kamere, GPS) radi se prije ubacivanja. Alt tekst (opis za Google i čitače ekrana) ide u `locales/*.json` pod `gallery.alt`.
 
 ## Šta još treba (placeholderi)
 
 - [ ] Tekst priče i godine za svako poglavlje
-- [ ] Fotografije
+- [ ] Fotografije za priču (po jedna za svako poglavlje, idealno stare fotografije s početaka)
+- [ ] Fotografije hrane za jelovnik/galeriju
 - [ ] Jelovnik: jela i cijene
 - [ ] Adresa, radno vrijeme, telefon
 - [ ] Google Maps embed u `.contact__map`

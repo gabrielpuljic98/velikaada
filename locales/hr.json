@@ -26,7 +26,7 @@
     "book": "Rezervirajte stol"
   },
   "hero": {
-    "alt": "Restoran Velika ada uz vodu",
+    "alt": "Terasa sa stolovima ispod vrba, uz samu rijeku",
     "text": "Domaća kuhinja u prirodi, uz samu vodu.",
     "storyLink": "Pročitajte kako je sve počelo",
     "logoAlt": "Restoran Velika ada"
@@ -73,7 +73,12 @@
     "prev": "Prethodna fotografija",
     "next": "Sljedeća fotografija",
     "label": "Fotografije restorana",
-    "alt": "Opis fotografije"
+    "alt": {
+      "vrt": "Vrt s biciklom ukrašenim cvijećem i stolovima ispod vrba",
+      "odozgo": "Pogled odozgo na terasu i rijeku",
+      "livada": "Livada s velikom vrbom i planinom u pozadini",
+      "slikari": "Gosti slikaju u vrtu"
+    }
   },
   "contact": {
     "heading": "Dođite na adu",

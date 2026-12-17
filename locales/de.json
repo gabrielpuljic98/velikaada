@@ -26,7 +26,7 @@
     "book": "Tisch reservieren"
   },
   "hero": {
-    "alt": "Restaurant Velika ada am Wasser",
+    "alt": "Terrasse mit Tischen unter Weiden, direkt am Fluss",
     "text": "Hausgemachte Küche mitten in der Natur, direkt am Wasser.",
     "storyLink": "Lesen Sie, wie alles begann",
     "logoAlt": "Restaurant Velika ada"
@@ -73,7 +73,12 @@
     "prev": "Vorheriges Foto",
     "next": "Nächstes Foto",
     "label": "Fotos des Restaurants",
-    "alt": "Bildbeschreibung"
+    "alt": {
+      "vrt": "Garten mit blumengeschmücktem Fahrrad und Tischen unter Weiden",
+      "odozgo": "Blick von oben auf die Terrasse und den Fluss",
+      "livada": "Wiese mit großer Weide und dem Berg im Hintergrund",
+      "slikari": "Gäste beim Malen im Garten"
+    }
   },
   "contact": {
     "heading": "Besuchen Sie uns am Wasser",

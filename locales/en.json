@@ -26,7 +26,7 @@
     "book": "Book a table"
   },
   "hero": {
-    "alt": "Velika ada restaurant by the water",
+    "alt": "Terrace with tables under the willows, right by the river",
     "text": "Home-style cooking in nature, right by the water.",
     "storyLink": "Read how it all began",
     "logoAlt": "Velika ada restaurant"
@@ -73,7 +73,12 @@
     "prev": "Previous photo",
     "next": "Next photo",
     "label": "Photos of the restaurant",
-    "alt": "Photo description"
+    "alt": {
+      "vrt": "Garden with a flower-decorated bicycle and tables under the willows",
+      "odozgo": "View from above of the terrace and the river",
+      "livada": "Meadow with a large willow and the mountain behind",
+      "slikari": "Guests painting in the garden"
+    }
   },
   "contact": {
     "heading": "Visit us by the water",
