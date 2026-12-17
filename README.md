@@ -39,16 +39,27 @@ js/main.js          meni, scroll animacija priče, paralaksa, galerija
 assets/images/      slike (trenutno placeholderi .svg)
 ```
 
-## Paleta
+## Paleta (iz logotipa)
 
 | Ime | Hex | Gdje se koristi |
 |---|---|---|
-| Korito rijeke | `#23291F` | tamne sekcije, tekst |
-| Mahovina | `#4F5D3A` | dugmad, kontakt sekcija |
-| Mulj | `#7C8C7A` | sporedni tekst na tamnom |
-| Trska | `#C9B98F` | linije, vodostaj, oznake |
-| Krečnjak | `#E6E1D3` | glavna pozadina |
+| Šumska zelena | `#1C4837` | boja logotipa, tekst, tamne sekcije, dugmad |
+| Meka zelena | `#2F4F3E` | kontakt sekcija, hover |
+| Krem | `#FEFDF8` | pozadina logotipa i stranice |
+| Lan | `#F6F1E7` | krem logo i tekst na zelenom |
+| Trska | `#C9B98F` | vodostaj, oznake, svijetlo dugme |
 | Hrđa | `#8A4B2A` | cijene, fokus |
+
+## Logo
+
+| Fajl | Za šta |
+|---|---|
+| `assets/logo/logo-green.svg` | puni logo, zeleni, za svijetlu pozadinu (štampa, dokumenti) |
+| `assets/logo/logo-cream.svg` | puni logo, krem, za tamnu pozadinu i fotografije (hero, podnožje) |
+| `assets/logo/wordmark.svg` | samo natpis "VELIKA ADA" za zaglavlje; koristi se kao CSS maska pa poprima boju teksta |
+| `favicon.svg` | ikonica u tabu browsera (samo drvo na zelenoj pločici, deblje linije) |
+
+Svi su napravljeni iz transparentne verzije originalnog logotipa.
 
 Fontovi: **Playfair Display** (naslovi) i **Lato** (tekst, debljine 400 i 700), s Google Fonts.
 

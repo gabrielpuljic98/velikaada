@@ -1,5 +1,9 @@
 {
-  "_language": { "code": "hr", "short": "HR", "name": "Hrvatski" },
+  "_language": {
+    "code": "hr",
+    "short": "HR",
+    "name": "Hrvatski"
+  },
   "meta": {
     "title": "Velika ada — restoran uz vodu",
     "description": "Restoran Velika ada — domaća kuhinja u prirodi, uz samu vodu.",
@@ -18,11 +22,14 @@
     "gallery": "Galerija",
     "contact": "Kontakt"
   },
-  "cta": { "book": "Rezervirajte stol" },
+  "cta": {
+    "book": "Rezervirajte stol"
+  },
   "hero": {
     "alt": "Restoran Velika ada uz vodu",
     "text": "Domaća kuhinja u prirodi, uz samu vodu.",
-    "storyLink": "Pročitajte kako je sve počelo"
+    "storyLink": "Pročitajte kako je sve počelo",
+    "logoAlt": "Restoran Velika ada"
   },
   "story": {
     "heading": "Kako je nastala Velika ada",
@@ -79,5 +86,7 @@
     "phoneLabel": "Telefon",
     "map": "Ovdje ide karta s lokacijom."
   },
-  "footer": { "copy": "Restoran Velika ada" }
+  "footer": {
+    "copy": "Restoran Velika ada"
+  }
 }

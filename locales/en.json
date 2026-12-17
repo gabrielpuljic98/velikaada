@@ -1,5 +1,9 @@
 {
-  "_language": { "code": "en", "short": "EN", "name": "English" },
+  "_language": {
+    "code": "en",
+    "short": "EN",
+    "name": "English"
+  },
   "meta": {
     "title": "Velika ada — Restaurant by the water",
     "description": "Velika ada restaurant — home-style cooking in nature, right by the water.",
@@ -18,11 +22,14 @@
     "gallery": "Gallery",
     "contact": "Contact"
   },
-  "cta": { "book": "Book a table" },
+  "cta": {
+    "book": "Book a table"
+  },
   "hero": {
     "alt": "Velika ada restaurant by the water",
     "text": "Home-style cooking in nature, right by the water.",
-    "storyLink": "Read how it all began"
+    "storyLink": "Read how it all began",
+    "logoAlt": "Velika ada restaurant"
   },
   "story": {
     "heading": "How Velika ada began",
@@ -79,5 +86,7 @@
     "phoneLabel": "Phone",
     "map": "The location map goes here."
   },
-  "footer": { "copy": "Velika ada Restaurant" }
+  "footer": {
+    "copy": "Velika ada Restaurant"
+  }
 }

@@ -1,5 +1,9 @@
 {
-  "_language": { "code": "de", "short": "DE", "name": "Deutsch" },
+  "_language": {
+    "code": "de",
+    "short": "DE",
+    "name": "Deutsch"
+  },
   "meta": {
     "title": "Velika ada – Restaurant am Wasser",
     "description": "Restaurant Velika ada – hausgemachte Küche mitten in der Natur, direkt am Wasser.",
@@ -18,11 +22,14 @@
     "gallery": "Galerie",
     "contact": "Kontakt"
   },
-  "cta": { "book": "Tisch reservieren" },
+  "cta": {
+    "book": "Tisch reservieren"
+  },
   "hero": {
     "alt": "Restaurant Velika ada am Wasser",
     "text": "Hausgemachte Küche mitten in der Natur, direkt am Wasser.",
-    "storyLink": "Lesen Sie, wie alles begann"
+    "storyLink": "Lesen Sie, wie alles begann",
+    "logoAlt": "Restaurant Velika ada"
   },
   "story": {
     "heading": "Wie Velika ada entstand",
@@ -79,5 +86,7 @@
     "phoneLabel": "Telefon",
     "map": "Hier erscheint die Karte mit unserem Standort."
   },
-  "footer": { "copy": "Restaurant Velika ada" }
+  "footer": {
+    "copy": "Restaurant Velika ada"
+  }
 }

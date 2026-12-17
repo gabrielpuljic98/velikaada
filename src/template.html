@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{meta.title}}</title>
   <meta name="description" content="{{meta.description}}">
-  <meta name="theme-color" content="#23291F">
+  <meta name="theme-color" content="#1C4837">
+  <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="{{meta.title}}">
   <meta property="og:description" content="{{meta.description}}">
   <meta property="og:locale" content="{{meta.ogLocale}}">
@@ -26,7 +27,7 @@
 
   <!-- ============ ZAGLAVLJE ============ -->
   <header class="site-header">
-    <a class="site-header__logo" href="{{home}}">Velika ada</a>
+    <a class="site-header__logo" href="{{home}}" aria-label="Velika ada"></a>
 
     <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="main-nav"
             data-label-open="{{a11y.menuOpen}}" data-label-close="{{a11y.menuClose}}">
@@ -57,18 +58,13 @@
       </div>
 
       <div class="hero__content">
+        <h1 class="hero__title">
+          <img class="hero__logo" src="{{base}}assets/logo/logo-cream.svg" alt="{{hero.logoAlt}}" width="1000" height="785">
+        </h1>
         <p class="hero__text">{{hero.text}}</p>
         <div class="hero__actions">
-          <a class="btn" href="#contact">{{cta.book}}</a>
+          <a class="btn btn--light" href="#contact">{{cta.book}}</a>
           <a class="hero__link" href="#story">{{hero.storyLink}}</a>
-        </div>
-      </div>
-
-      <!-- Naziv stoji na liniji vode, a ispod njega je njegov odraz -->
-      <div class="hero__waterline">
-        <h1 class="hero__title">Velika ada</h1>
-        <div class="hero__under" aria-hidden="true">
-          <p class="hero__reflection">Velika ada</p>
         </div>
       </div>
     </section>
@@ -253,7 +249,7 @@
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__name">Velika ada</p>
+    <img class="site-footer__logo" src="{{base}}assets/logo/logo-cream.svg" alt="Velika ada" width="1000" height="785" loading="lazy">
     <ul class="site-footer__links">
       <li><a href="#">Instagram</a></li>
       <li><a href="#">Facebook</a></li>
