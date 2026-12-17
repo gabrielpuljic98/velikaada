@@ -64,10 +64,16 @@
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="hero__media">
-        <!-- Browser sam bira veličinu: 1200 px za mobitel, 2400 px za velike ekrane -->
-        <img class="hero__img" src="../assets/images/hero-terasa-1200.webp"
-             srcset="../assets/images/hero-terasa-1200.webp 1200w, ../assets/images/hero-terasa-2400.webp 2400w"
-             sizes="100vw" alt="Terasa sa stolovima ispod vrba, uz samu rijeku" width="2400" height="1236" fetchpriority="high">
+        <!-- Uspravan ekran (mobitel): jutro na Buni. Inače: široka fotografija terase.
+             Browser učitava samo onu koja mu treba. -->
+        <picture>
+          <source media="(orientation: portrait) and (max-width: 900px)"
+                  srcset="../assets/images/galerija-jutro-800.webp 800w, ../assets/images/galerija-jutro-1080.webp 1080w"
+                  sizes="100vw" width="1080" height="1332">
+          <img class="hero__img" src="../assets/images/hero-terasa-1200.webp"
+               srcset="../assets/images/hero-terasa-1200.webp 1200w, ../assets/images/hero-terasa-2400.webp 2400w"
+               sizes="100vw" alt="Terasa sa stolovima ispod vrba, uz samu rijeku" width="2400" height="1236" fetchpriority="high">
+        </picture>
       </div>
 
       <div class="hero__content">
