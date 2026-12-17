@@ -209,12 +209,13 @@
     "prev": "Prethodna fotografija",
     "next": "Sljedeća fotografija",
     "label": "Fotografije restorana",
-    "alt": {
-      "vrt": "Vrt s biciklom ukrašenim cvijećem i stolovima ispod vrba",
-      "odozgo": "Pogled odozgo na terasu i rijeku",
+    "caption": {
+      "vrt": "Vrt ljeti: cvijeće, vrbe i stolovi u hladu",
+      "odozgo": "Terasa i Buna odozgo",
       "livada": "Livada s velikom vrbom i planinom u pozadini",
-      "paviljon": "Natkriveni paviljon sa stolovima uz rijeku",
-      "zgrada": "Zgrada restorana sa staklenim zidovima i vrtom"
+      "paviljon": "Natkriveni paviljon uz rijeku, za kišne dane i hladnije večeri",
+      "zgrada": "Restoran sa staklenom salom",
+      "buna-zimi": "Buna zimi, izvan sezone: tišina, bistra voda i gole vrbe"
     }
   },
   "contact": {

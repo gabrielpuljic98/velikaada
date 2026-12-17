@@ -213,12 +213,13 @@
     "prev": "Previous photo",
     "next": "Next photo",
     "label": "Photos of the restaurant",
-    "alt": {
-      "vrt": "Garden with a flower-decorated bicycle and tables under the willows",
-      "odozgo": "View from above of the terrace and the river",
-      "livada": "Meadow with a large willow and the mountain behind",
-      "paviljon": "Covered pavilion with tables by the river",
-      "zgrada": "Restaurant building with glass walls and the garden"
+    "caption": {
+      "vrt": "The garden in summer: flowers, willows and tables in the shade",
+      "odozgo": "The terrace and the Buna from above",
+      "livada": "The meadow with a big willow and the mountain behind it",
+      "paviljon": "Covered pavilion by the river, for rainy days and cooler evenings",
+      "zgrada": "The restaurant with its glass-walled dining room",
+      "buna-zimi": "The Buna in winter, outside the season: quiet, clear water and bare willows"
     }
   },
   "contact": {

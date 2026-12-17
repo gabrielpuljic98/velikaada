@@ -102,7 +102,7 @@ for (const code of LANGUAGES) {
   };
 
   const missing = new Set();
-  const html = template.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, key) => {
+  const html = template.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, key) => {
     if (!(key in vars)) { missing.add(key); return `{{${key}}}`; }
     return vars[key];
   });

@@ -213,12 +213,13 @@
     "prev": "Vorheriges Foto",
     "next": "Nächstes Foto",
     "label": "Fotos des Restaurants",
-    "alt": {
-      "vrt": "Garten mit blumengeschmücktem Fahrrad und Tischen unter Weiden",
-      "odozgo": "Blick von oben auf die Terrasse und den Fluss",
-      "livada": "Wiese mit großer Weide und dem Berg im Hintergrund",
-      "paviljon": "Überdachter Pavillon mit Tischen am Fluss",
-      "zgrada": "Restaurantgebäude mit Glasfront und Garten"
+    "caption": {
+      "vrt": "Der Garten im Sommer: Blumen, Weiden und Tische im Schatten",
+      "odozgo": "Die Terrasse und die Buna von oben",
+      "livada": "Die Wiese mit einer großen Weide und dem Berg dahinter",
+      "paviljon": "Überdachter Pavillon am Fluss – für Regentage und kühlere Abende",
+      "zgrada": "Das Restaurant mit seinem verglasten Speisesaal",
+      "buna-zimi": "Die Buna im Winter, außerhalb der Saison: Stille, klares Wasser und kahle Weiden"
     }
   },
   "contact": {
