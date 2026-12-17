@@ -38,25 +38,29 @@
       "gauge": "Ruins",
       "label": "Before",
       "title": "A house that burned down",
-      "text": "A family house once stood on this land by the Buna, home to the Puljić family. A fire left nothing of it but ruins."
+      "text": "A family house once stood on this land by the Buna, home to the Puljić family. A fire left nothing of it but ruins.",
+      "alt": "Ruins of the old family house"
     },
     "c2": {
       "gauge": "Return",
       "label": "2014",
       "title": "Coming back",
-      "text": "The family decided to return to their land. Instead of rebuilding their home first, they started with a restaurant."
+      "text": "The family decided to return to their land. Instead of rebuilding their home first, they started with a restaurant.",
+      "alt": "The ruins and the land before construction began"
     },
     "c3": {
       "gauge": "Building",
       "label": "[opening year]",
       "title": "Day and night",
-      "text": "The start was hard and uncertain. The restaurant grew out of the whole family's stubborn work, day and night, and only after it came a new family home."
+      "text": "The start was hard and uncertain. The restaurant grew out of the whole family's stubborn work, day and night, and only after it came a new family home.",
+      "alt": "The restaurant building today"
     },
     "c4": {
       "gauge": "Today",
       "label": "Today",
       "title": "Velika ada today",
-      "text": "Today Velika ada is a green oasis in Blagaj: the sound of the Buna, birdsong, willows and plenty of flowers. A place for family and business lunches, dinners and celebrations."
+      "text": "Today Velika ada is a green oasis in Blagaj: the sound of the Buna, birdsong, willows and plenty of flowers. A place for family and business lunches, dinners and celebrations.",
+      "alt": "View from above of the terrace and the river"
     }
   },
   "menu": {
@@ -212,7 +216,9 @@
     "alt": {
       "vrt": "Garden with a flower-decorated bicycle and tables under the willows",
       "odozgo": "View from above of the terrace and the river",
-      "livada": "Meadow with a large willow and the mountain behind"
+      "livada": "Meadow with a large willow and the mountain behind",
+      "paviljon": "Covered pavilion with tables by the river",
+      "zgrada": "Restaurant building with glass walls and the garden"
     }
   },
   "contact": {

@@ -38,25 +38,29 @@
       "gauge": "Zgarište",
       "label": "Nekad",
       "title": "Kuća koje više nema",
-      "text": "Na ovom imanju uz Bunu nekada je stajala kuća obitelji Puljić. Požar je od nje ostavio samo zgarište."
+      "text": "Na ovom imanju uz Bunu nekada je stajala kuća obitelji Puljić. Požar je od nje ostavio samo zgarište.",
+      "alt": "Ruševine stare obiteljske kuće"
     },
     "c2": {
       "gauge": "Povratak",
       "label": "2014.",
       "title": "Povratak na imanje",
-      "text": "Obitelj se odlučila vratiti na svoje imanje. Umjesto da prvo obnove dom, krenuli su od restorana."
+      "text": "Obitelj se odlučila vratiti na svoje imanje. Umjesto da prvo obnove dom, krenuli su od restorana.",
+      "alt": "Ruševine i imanje prije početka gradnje"
     },
     "c3": {
       "gauge": "Gradnja",
       "label": "[godina otvaranja]",
       "title": "Danju i noću",
-      "text": "Početak je bio težak i neizvjestan. Restoran je nastao upornim radom cijele obitelji, danju i noću, a tek nakon njega i nova obiteljska kuća."
+      "text": "Početak je bio težak i neizvjestan. Restoran je nastao upornim radom cijele obitelji, danju i noću, a tek nakon njega i nova obiteljska kuća.",
+      "alt": "Zgrada restorana danas"
     },
     "c4": {
       "gauge": "Danas",
       "label": "Danas",
       "title": "Velika ada danas",
-      "text": "Danas je Velika ada zelena oaza u Blagaju: šum Bune, pjev ptica, vrbe i puno cvijeća. Mjesto za obiteljske i poslovne ručkove, večere i proslave."
+      "text": "Danas je Velika ada zelena oaza u Blagaju: šum Bune, pjev ptica, vrbe i puno cvijeća. Mjesto za obiteljske i poslovne ručkove, večere i proslave.",
+      "alt": "Pogled odozgo na terasu i rijeku"
     }
   },
   "menu": {
@@ -208,7 +212,9 @@
     "alt": {
       "vrt": "Vrt s biciklom ukrašenim cvijećem i stolovima ispod vrba",
       "odozgo": "Pogled odozgo na terasu i rijeku",
-      "livada": "Livada s velikom vrbom i planinom u pozadini"
+      "livada": "Livada s velikom vrbom i planinom u pozadini",
+      "paviljon": "Natkriveni paviljon sa stolovima uz rijeku",
+      "zgrada": "Zgrada restorana sa staklenim zidovima i vrtom"
     }
   },
   "contact": {

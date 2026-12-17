@@ -85,15 +85,15 @@ Fotografije su u `assets/images/` kao WebP, svaka u dvije veličine (browser sam
 | Fajl | Gdje |
 |---|---|
 | `hero-terasa-1200/2400.webp` | hero |
-| `galerija-vrt/odozgo/livada-800/1600.webp` | galerija |
-| `prica-1.svg` … `prica-4.svg` | **još placeholderi**, za priču |
+| `galerija-vrt/odozgo/livada/paviljon/zgrada-800/1600.webp` | galerija |
+| `prica-1-rusevina-1600.webp`, `prica-2-povratak-1600.webp` | priča, poglavlja 1–2 (stare fotografije, okrenute) |
+| `galerija-zgrada-1600.webp`, `galerija-odozgo-1600.webp` | priča, poglavlja 3–4 (iste kao u galeriji) |
 
 Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, smanjivanje i brisanje EXIF podataka (model kamere, GPS) radi se prije ubacivanja. Alt tekst (opis za Google i čitače ekrana) ide u `locales/*.json` pod `gallery.alt`.
 
 ## Šta još treba (placeholderi)
 
 - [ ] Priča: potvrditi 2014. i dopisati godinu otvaranja (tekst napisan prema članku Hercegovka.net, 12.10.2022.)
-- [ ] Fotografije za poglavlja 1–3 priče (zgarište, povratak, gradnja); 4. već ima fotografiju
 - [ ] Fotografije hrane za jelovnik/galeriju
 - [ ] Adresa (ulica i broj), telefon; provjeriti radno vrijeme 09–23
 - [ ] Google Maps embed u `.contact__map`

@@ -38,25 +38,29 @@
       "gauge": "Ruinen",
       "label": "Früher",
       "title": "Ein Haus, das es nicht mehr gibt",
-      "text": "Auf diesem Grundstück an der Buna stand einst das Haus der Familie Puljić. Ein Brand ließ davon nur Ruinen zurück."
+      "text": "Auf diesem Grundstück an der Buna stand einst das Haus der Familie Puljić. Ein Brand ließ davon nur Ruinen zurück.",
+      "alt": "Ruinen des alten Familienhauses"
     },
     "c2": {
       "gauge": "Rückkehr",
       "label": "2014",
       "title": "Die Rückkehr",
-      "text": "Die Familie beschloss, auf ihr Grundstück zurückzukehren. Statt zuerst ihr Haus wieder aufzubauen, begannen sie mit einem Restaurant."
+      "text": "Die Familie beschloss, auf ihr Grundstück zurückzukehren. Statt zuerst ihr Haus wieder aufzubauen, begannen sie mit einem Restaurant.",
+      "alt": "Die Ruinen und das Grundstück vor Baubeginn"
     },
     "c3": {
       "gauge": "Aufbau",
       "label": "[Eröffnungsjahr]",
       "title": "Tag und Nacht",
-      "text": "Der Anfang war schwer und ungewiss. Das Restaurant entstand durch die beharrliche Arbeit der ganzen Familie, Tag und Nacht – erst danach folgte ein neues Wohnhaus."
+      "text": "Der Anfang war schwer und ungewiss. Das Restaurant entstand durch die beharrliche Arbeit der ganzen Familie, Tag und Nacht – erst danach folgte ein neues Wohnhaus.",
+      "alt": "Das Restaurantgebäude heute"
     },
     "c4": {
       "gauge": "Heute",
       "label": "Heute",
       "title": "Velika ada heute",
-      "text": "Heute ist Velika ada eine grüne Oase in Blagaj: das Rauschen der Buna, Vogelgesang, Weiden und viele Blumen. Ein Ort für Familien- und Geschäftsessen, Abendessen und Feiern."
+      "text": "Heute ist Velika ada eine grüne Oase in Blagaj: das Rauschen der Buna, Vogelgesang, Weiden und viele Blumen. Ein Ort für Familien- und Geschäftsessen, Abendessen und Feiern.",
+      "alt": "Blick von oben auf die Terrasse und den Fluss"
     }
   },
   "menu": {
@@ -212,7 +216,9 @@
     "alt": {
       "vrt": "Garten mit blumengeschmücktem Fahrrad und Tischen unter Weiden",
       "odozgo": "Blick von oben auf die Terrasse und den Fluss",
-      "livada": "Wiese mit großer Weide und dem Berg im Hintergrund"
+      "livada": "Wiese mit großer Weide und dem Berg im Hintergrund",
+      "paviljon": "Überdachter Pavillon mit Tischen am Fluss",
+      "zgrada": "Restaurantgebäude mit Glasfront und Garten"
     }
   },
   "contact": {
