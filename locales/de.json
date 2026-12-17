@@ -61,12 +61,148 @@
   },
   "menu": {
     "heading": "Speisekarte",
-    "lead": "Eine Auswahl aus unserer Küche. Die vollständige Karte und das Tagesangebot erhalten Sie bei unserem Service.",
-    "group1": "Aus dem Fluss",
-    "group2": "Vom Grill",
-    "group3": "Hausmannskost",
-    "dishName": "Name des Gerichts",
-    "dishDesc": "Kurzbeschreibung: Hauptzutaten und Zubereitung."
+    "lead": "Gerichte aus unserer Küche. Preise und Tagesangebot erfahren Sie bei unserem Service.",
+    "groups": [
+      {
+        "title": "Kalte Vorspeisen",
+        "items": [
+          {
+            "name": "Rohschinken (Pršut)"
+          },
+          {
+            "name": "Schlauchkäse (Sir iz mijeha)"
+          },
+          {
+            "name": "Livno-Käse"
+          },
+          {
+            "name": "Kajmak",
+            "desc": "Cremiger Rahmkäse"
+          },
+          {
+            "name": "Uštipci",
+            "desc": "Frittierte Teigbällchen"
+          },
+          {
+            "name": "Kalte Platte für zwei",
+            "desc": "Rohschinken, Livno-Käse, Kajmak, Uštipci"
+          }
+        ]
+      },
+      {
+        "title": "Suppen",
+        "items": [
+          {
+            "name": "Rindsuppe"
+          },
+          {
+            "name": "Tomatensuppe"
+          },
+          {
+            "name": "Hühnersuppe"
+          }
+        ]
+      },
+      {
+        "title": "Vom Grill",
+        "items": [
+          {
+            "name": "Ćevapi",
+            "desc": "Gegrillte Hackfleischröllchen"
+          },
+          {
+            "name": "Pljeskavica",
+            "desc": "Gegrilltes Hacksteak"
+          },
+          {
+            "name": "Hähnchenfilets"
+          },
+          {
+            "name": "Entbeinte Hähnchenkeulen"
+          },
+          {
+            "name": "Grillwürste"
+          },
+          {
+            "name": "Grillplatte für zwei",
+            "desc": "Grillwürste, Ćevapi, entbeinte Hähnchenkeulen, Hähnchenfilets, Kalbsspieße"
+          }
+        ]
+      },
+      {
+        "title": "Fisch",
+        "items": [
+          {
+            "name": "Forelle vom Grill"
+          },
+          {
+            "name": "Forelle in Maismehl"
+          },
+          {
+            "name": "Gegrillte Kalmare"
+          },
+          {
+            "name": "Aal vom Grill"
+          },
+          {
+            "name": "Fischplatte für zwei"
+          }
+        ]
+      },
+      {
+        "title": "Salate",
+        "items": [
+          {
+            "name": "Tomatensalat"
+          },
+          {
+            "name": "Krautsalat"
+          },
+          {
+            "name": "Gurkensalat"
+          },
+          {
+            "name": "Gemischter Salat"
+          },
+          {
+            "name": "Grüner Salat"
+          },
+          {
+            "name": "Schopska-Salat",
+            "desc": "Gemischter Salat mit Käse"
+          }
+        ]
+      },
+      {
+        "title": "Desserts",
+        "items": [
+          {
+            "name": "Palatschinken",
+            "desc": "Schokolade oder Marmelade"
+          },
+          {
+            "name": "Kuchen des Tages"
+          }
+        ]
+      },
+      {
+        "title": "Frühstück",
+        "items": [
+          {
+            "name": "Spiegeleier"
+          },
+          {
+            "name": "Omelett mit Rohschinken"
+          },
+          {
+            "name": "Käseomelett"
+          },
+          {
+            "name": "Omelett mit Rohschinken und Käse"
+          }
+        ]
+      }
+    ]
   },
   "gallery": {
     "heading": "Galerie",
@@ -76,8 +212,7 @@
     "alt": {
       "vrt": "Garten mit blumengeschmücktem Fahrrad und Tischen unter Weiden",
       "odozgo": "Blick von oben auf die Terrasse und den Fluss",
-      "livada": "Wiese mit großer Weide und dem Berg im Hintergrund",
-      "slikari": "Gäste beim Malen im Garten"
+      "livada": "Wiese mit großer Weide und dem Berg im Hintergrund"
     }
   },
   "contact": {

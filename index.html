@@ -173,33 +173,76 @@
     <section class="menu" id="menu" aria-labelledby="menu-heading">
       <div class="menu__head">
         <h2 class="menu__heading" id="menu-heading">Menu</h2>
-        <p class="menu__lead">A selection from our kitchen. Ask your server for the full menu and today's specials.</p>
+        <p class="menu__lead">Dishes from our kitchen. Ask your server for prices and today's specials.</p>
       </div>
 
-      <!-- ZAMIJENI: stvarna jela i cijene (u locales/*.json dodaj ključeve za svako jelo) -->
+      <!-- Jela se uređuju u locales/*.json pod "menu.groups"; build.js ih pretvara u HTML -->
       <div class="menu__columns">
         <div class="menu__group">
-          <h3 class="menu__group-title">From the river</h3>
+          <h3 class="menu__group-title">Cold starters</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Prosciutto</span></li>
+            <li class="dish"><span class="dish__name">Cheese aged in sheepskin (sir iz mijeha)</span></li>
+            <li class="dish"><span class="dish__name">Livno cheese</span></li>
+            <li class="dish"><span class="dish__name">Kajmak</span><span class="dish__desc">Rich clotted cream cheese</span></li>
+            <li class="dish"><span class="dish__name">Uštipci</span><span class="dish__desc">Fried dough balls</span></li>
+            <li class="dish"><span class="dish__name">Cold platter for two</span><span class="dish__desc">Prosciutto, Livno cheese, kajmak, uštipci</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Soups</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Beef soup</span></li>
+            <li class="dish"><span class="dish__name">Tomato soup</span></li>
+            <li class="dish"><span class="dish__name">Chicken soup</span></li>
           </ul>
         </div>
         <div class="menu__group">
           <h3 class="menu__group-title">From the grill</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Ćevapi</span><span class="dish__desc">Grilled minced-meat rolls</span></li>
+            <li class="dish"><span class="dish__name">Pljeskavica</span><span class="dish__desc">Grilled meat patty</span></li>
+            <li class="dish"><span class="dish__name">Chicken fillets</span></li>
+            <li class="dish"><span class="dish__name">Boneless chicken drumsticks</span></li>
+            <li class="dish"><span class="dish__name">Sausages</span></li>
+            <li class="dish"><span class="dish__name">Grill platter for two</span><span class="dish__desc">Sausages, ćevapi, boneless drumsticks, chicken fillets, veal skewers</span></li>
           </ul>
         </div>
         <div class="menu__group">
-          <h3 class="menu__group-title">Home cooking</h3>
+          <h3 class="menu__group-title">Fish</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
-            <li class="dish"><span class="dish__name">Dish name</span><span class="dish__price">00 KM</span><span class="dish__desc">Short description: main ingredients and how it's prepared.</span></li>
+            <li class="dish"><span class="dish__name">Grilled trout</span></li>
+            <li class="dish"><span class="dish__name">Trout in corn flour</span></li>
+            <li class="dish"><span class="dish__name">Grilled squid</span></li>
+            <li class="dish"><span class="dish__name">Grilled eel</span></li>
+            <li class="dish"><span class="dish__name">Fish platter for two</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Salads</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Tomato salad</span></li>
+            <li class="dish"><span class="dish__name">Cabbage salad</span></li>
+            <li class="dish"><span class="dish__name">Cucumber salad</span></li>
+            <li class="dish"><span class="dish__name">Mixed salad</span></li>
+            <li class="dish"><span class="dish__name">Green salad</span></li>
+            <li class="dish"><span class="dish__name">Shopska salad</span><span class="dish__desc">Mixed salad with cheese</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Desserts</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Crêpes</span><span class="dish__desc">Chocolate or jam</span></li>
+            <li class="dish"><span class="dish__name">Cake of the day</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Breakfast</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Fried eggs</span></li>
+            <li class="dish"><span class="dish__name">Prosciutto omelette</span></li>
+            <li class="dish"><span class="dish__name">Cheese omelette</span></li>
+            <li class="dish"><span class="dish__name">Prosciutto and cheese omelette</span></li>
           </ul>
         </div>
       </div>
@@ -220,7 +263,6 @@
         <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-vrt-800.webp" srcset="assets/images/galerija-vrt-800.webp 800w, assets/images/galerija-vrt-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Garden with a flower-decorated bicycle and tables under the willows" width="1600" height="1065" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-odozgo-800.webp" srcset="assets/images/galerija-odozgo-800.webp 800w, assets/images/galerija-odozgo-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="View from above of the terrace and the river" width="1600" height="847" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-livada-800.webp" srcset="assets/images/galerija-livada-800.webp 800w, assets/images/galerija-livada-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Meadow with a large willow and the mountain behind" width="1600" height="903" loading="lazy"></li>
-        <li class="gallery__item gallery__item--wide"><img src="assets/images/galerija-slikari-800.webp" srcset="assets/images/galerija-slikari-800.webp 800w, assets/images/galerija-slikari-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Guests painting in the garden" width="1600" height="1065" loading="lazy"></li>
       </ul>
     </section>
 

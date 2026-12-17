@@ -33,6 +33,7 @@ const template = fs.readFileSync(path.join(root, 'src/template.html'), 'utf8');
 function flatten(obj, prefix = '', out = {}) {
   for (const [key, value] of Object.entries(obj)) {
     const full = prefix ? `${prefix}.${key}` : key;
+    if (Array.isArray(value)) continue;            // liste (npr. jelovnik) se renderiraju posebno
     if (value && typeof value === 'object') flatten(value, full, out);
     else out[full] = String(value);
   }
@@ -68,6 +69,24 @@ function langSwitch(current, label) {
   return `      <ul class="lang-switch" aria-label="${label}">\n${items.join('\n')}\n      </ul>`;
 }
 
+const escapeHtml = (str) => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Jelovnik: grupe i jela iz locales/<jezik>.json → HTML
+function menuGroups(groups) {
+  return groups.map((group) => {
+    const dishes = group.items.map((item) => {
+      const desc = item.desc ? `<span class="dish__desc">${escapeHtml(item.desc)}</span>` : '';
+      return `            <li class="dish"><span class="dish__name">${escapeHtml(item.name)}</span>${desc}</li>`;
+    }).join('\n');
+    return `        <div class="menu__group">
+          <h3 class="menu__group-title">${escapeHtml(group.title)}</h3>
+          <ul class="menu__list">
+${dishes}
+          </ul>
+        </div>`;
+  }).join('\n');
+}
+
 let failed = false;
 
 for (const code of LANGUAGES) {
@@ -79,6 +98,7 @@ for (const code of LANGUAGES) {
     home: './',
     hreflang,
     langSwitch: langSwitch(code, strings['a11y.langLabel']),
+    menuGroups: menuGroups(locales[code].menu.groups),
   };
 
   const missing = new Set();

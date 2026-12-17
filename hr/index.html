@@ -173,33 +173,76 @@
     <section class="menu" id="menu" aria-labelledby="menu-heading">
       <div class="menu__head">
         <h2 class="menu__heading" id="menu-heading">Jelovnik</h2>
-        <p class="menu__lead">Izbor iz naše kuhinje. Cijeli jelovnik i dnevnu ponudu pitajte konobara.</p>
+        <p class="menu__lead">Jela iz naše kuhinje. Cijene i dnevnu ponudu pitajte konobara.</p>
       </div>
 
-      <!-- ZAMIJENI: stvarna jela i cijene (u locales/*.json dodaj ključeve za svako jelo) -->
+      <!-- Jela se uređuju u locales/*.json pod "menu.groups"; build.js ih pretvara u HTML -->
       <div class="menu__columns">
         <div class="menu__group">
-          <h3 class="menu__group-title">Iz rijeke</h3>
+          <h3 class="menu__group-title">Hladna predjela</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Pršut</span></li>
+            <li class="dish"><span class="dish__name">Sir iz mijeha</span></li>
+            <li class="dish"><span class="dish__name">Livanjski sir</span></li>
+            <li class="dish"><span class="dish__name">Kajmak</span></li>
+            <li class="dish"><span class="dish__name">Uštipci</span></li>
+            <li class="dish"><span class="dish__name">Hladna plata za dvoje</span><span class="dish__desc">Pršut, livanjski sir, kajmak, uštipci</span></li>
           </ul>
         </div>
         <div class="menu__group">
-          <h3 class="menu__group-title">S roštilja</h3>
+          <h3 class="menu__group-title">Juhe</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Goveđa juha</span></li>
+            <li class="dish"><span class="dish__name">Paradajz juha</span></li>
+            <li class="dish"><span class="dish__name">Pileća juha</span></li>
           </ul>
         </div>
         <div class="menu__group">
-          <h3 class="menu__group-title">Domaća kuhinja</h3>
+          <h3 class="menu__group-title">Jela s roštilja</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
-            <li class="dish"><span class="dish__name">Naziv jela</span><span class="dish__price">00 KM</span><span class="dish__desc">Kratak opis: glavni sastojci i način pripreme.</span></li>
+            <li class="dish"><span class="dish__name">Ćevapi</span></li>
+            <li class="dish"><span class="dish__name">Pljeskavica</span></li>
+            <li class="dish"><span class="dish__name">Pileći fileti</span></li>
+            <li class="dish"><span class="dish__name">Otkošteni batak</span></li>
+            <li class="dish"><span class="dish__name">Kobasice</span></li>
+            <li class="dish"><span class="dish__name">Roštilj plata za dvoje</span><span class="dish__desc">Kobasice, ćevapi, otkošteni batak, pileći fileti, teleći ražnjići</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Riba</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Pastrmka sa žara</span></li>
+            <li class="dish"><span class="dish__name">Pastrmka u purinom brašnu</span></li>
+            <li class="dish"><span class="dish__name">Lignje s roštilja</span></li>
+            <li class="dish"><span class="dish__name">Jegulja sa žara</span></li>
+            <li class="dish"><span class="dish__name">Riblja plata za dvoje</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Salate</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Paradajz salata</span></li>
+            <li class="dish"><span class="dish__name">Kupus salata</span></li>
+            <li class="dish"><span class="dish__name">Krastavac salata</span></li>
+            <li class="dish"><span class="dish__name">Miješana salata</span></li>
+            <li class="dish"><span class="dish__name">Zelena salata</span></li>
+            <li class="dish"><span class="dish__name">Šopska salata</span><span class="dish__desc">Miješana salata sa sirom</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Deserti</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Palačinke</span><span class="dish__desc">Čokolada ili džem</span></li>
+            <li class="dish"><span class="dish__name">Kolač dana</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Doručak</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Jaja na oko</span></li>
+            <li class="dish"><span class="dish__name">Omlet s pršutom</span></li>
+            <li class="dish"><span class="dish__name">Omlet sa sirom</span></li>
+            <li class="dish"><span class="dish__name">Omlet s pršutom i sirom</span></li>
           </ul>
         </div>
       </div>
@@ -220,7 +263,6 @@
         <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-vrt-800.webp" srcset="../assets/images/galerija-vrt-800.webp 800w, ../assets/images/galerija-vrt-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Vrt s biciklom ukrašenim cvijećem i stolovima ispod vrba" width="1600" height="1065" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-odozgo-800.webp" srcset="../assets/images/galerija-odozgo-800.webp 800w, ../assets/images/galerija-odozgo-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Pogled odozgo na terasu i rijeku" width="1600" height="847" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-livada-800.webp" srcset="../assets/images/galerija-livada-800.webp 800w, ../assets/images/galerija-livada-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Livada s velikom vrbom i planinom u pozadini" width="1600" height="903" loading="lazy"></li>
-        <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-slikari-800.webp" srcset="../assets/images/galerija-slikari-800.webp 800w, ../assets/images/galerija-slikari-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Gosti slikaju u vrtu" width="1600" height="1065" loading="lazy"></li>
       </ul>
     </section>
 

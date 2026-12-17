@@ -168,32 +168,9 @@
         <p class="menu__lead">{{menu.lead}}</p>
       </div>
 
-      <!-- ZAMIJENI: stvarna jela i cijene (u locales/*.json dodaj ključeve za svako jelo) -->
+      <!-- Jela se uređuju u locales/*.json pod "menu.groups"; build.js ih pretvara u HTML -->
       <div class="menu__columns">
-        <div class="menu__group">
-          <h3 class="menu__group-title">{{menu.group1}}</h3>
-          <ul class="menu__list">
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-          </ul>
-        </div>
-        <div class="menu__group">
-          <h3 class="menu__group-title">{{menu.group2}}</h3>
-          <ul class="menu__list">
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-          </ul>
-        </div>
-        <div class="menu__group">
-          <h3 class="menu__group-title">{{menu.group3}}</h3>
-          <ul class="menu__list">
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-            <li class="dish"><span class="dish__name">{{menu.dishName}}</span><span class="dish__price">00 KM</span><span class="dish__desc">{{menu.dishDesc}}</span></li>
-          </ul>
-        </div>
+{{menuGroups}}
       </div>
     </section>
 
@@ -212,7 +189,6 @@
         <li class="gallery__item gallery__item--wide"><img src="{{base}}assets/images/galerija-vrt-800.webp" srcset="{{base}}assets/images/galerija-vrt-800.webp 800w, {{base}}assets/images/galerija-vrt-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="{{gallery.alt.vrt}}" width="1600" height="1065" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="{{base}}assets/images/galerija-odozgo-800.webp" srcset="{{base}}assets/images/galerija-odozgo-800.webp 800w, {{base}}assets/images/galerija-odozgo-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="{{gallery.alt.odozgo}}" width="1600" height="847" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="{{base}}assets/images/galerija-livada-800.webp" srcset="{{base}}assets/images/galerija-livada-800.webp 800w, {{base}}assets/images/galerija-livada-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="{{gallery.alt.livada}}" width="1600" height="903" loading="lazy"></li>
-        <li class="gallery__item gallery__item--wide"><img src="{{base}}assets/images/galerija-slikari-800.webp" srcset="{{base}}assets/images/galerija-slikari-800.webp 800w, {{base}}assets/images/galerija-slikari-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="{{gallery.alt.slikari}}" width="1600" height="1065" loading="lazy"></li>
       </ul>
     </section>
 

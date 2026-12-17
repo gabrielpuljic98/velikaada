@@ -74,6 +74,10 @@ Na mobitelu i kad korisnik u sistemu uključi smanjene animacije (*reduce motion
 
 **Dodavanje poglavlja:** kopiraj jedan `<li class="chapter">` u `index.html` i dodaj oznaku u `.gauge__labels`. JS sam prepozna broj poglavlja.
 
+## Jelovnik
+
+Jela su u `locales/*.json` pod `"menu" → "groups"`: svaka grupa ima `title` i listu `items` s `name` i opcionalnim `desc`. Cijene se namjerno ne prikazuju. Novo jelo dodaj u sva tri jezika, pa pokreni `node build.js`.
+
 ## Fotografije
 
 Fotografije su u `assets/images/` kao WebP, svaka u dvije veličine (browser sam bira manju za mobitel):
@@ -81,7 +85,7 @@ Fotografije su u `assets/images/` kao WebP, svaka u dvije veličine (browser sam
 | Fajl | Gdje |
 |---|---|
 | `hero-terasa-1200/2400.webp` | hero |
-| `galerija-vrt/odozgo/livada/slikari-800/1600.webp` | galerija |
+| `galerija-vrt/odozgo/livada-800/1600.webp` | galerija |
 | `prica-1.svg` … `prica-4.svg` | **još placeholderi**, za priču |
 
 Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, smanjivanje i brisanje EXIF podataka (model kamere, GPS) radi se prije ubacivanja. Alt tekst (opis za Google i čitače ekrana) ide u `locales/*.json` pod `gallery.alt`.
@@ -91,7 +95,6 @@ Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, sman
 - [ ] Priča: potvrditi 2014. i dopisati godinu otvaranja (tekst napisan prema članku Hercegovka.net, 12.10.2022.)
 - [ ] Fotografije za poglavlja 1–3 priče (zgarište, povratak, gradnja); 4. već ima fotografiju
 - [ ] Fotografije hrane za jelovnik/galeriju
-- [ ] Jelovnik: jela i cijene
 - [ ] Adresa (ulica i broj), telefon; provjeriti radno vrijeme 09–23
 - [ ] Google Maps embed u `.contact__map`
 - [ ] Linkovi na Instagram / Facebook

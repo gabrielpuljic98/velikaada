@@ -451,10 +451,14 @@ a { color: inherit; }
 .menu__heading { font-size: var(--fs-xl); }
 .menu__lead { max-width: 44ch; color: #46564D; }
 
+/* Stupci kao u novinama: grupe različite dužine se slažu bez rupa */
 .menu__columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: var(--space-lg) var(--space-md);
+  columns: 3 16rem;
+  column-gap: var(--space-lg);
+}
+.menu__group {
+  break-inside: avoid;
+  margin-bottom: var(--space-lg);
 }
 .menu__group-title {
   font-size: var(--fs-md);
@@ -462,25 +466,10 @@ a { color: inherit; }
   border-bottom: 1px solid var(--reed);
   margin-bottom: var(--space-sm);
 }
-.menu__list { display: grid; gap: var(--space-sm); }
-
-/* Naziv ..... cijena, kao na štampanom jelovniku */
-.dish {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  column-gap: 0.5rem;
-}
-.dish::after {
-  content: "";
-  grid-column: 2;
-  grid-row: 1;
-  border-bottom: 1px dotted var(--sage);
-  transform: translateY(-0.3em);
-}
-.dish__name { font-weight: 700; grid-column: 1; grid-row: 1; }
-.dish__price { color: var(--rust); font-weight: 700; grid-column: 3; grid-row: 1; white-space: nowrap; }
-.dish__desc { grid-column: 1 / -1; font-size: var(--fs-sm); color: #5A6A61; }
+.menu__list { display: grid; gap: 0.8rem; }
+.dish { display: grid; gap: 0.1rem; }
+.dish__name { font-weight: 700; }
+.dish__desc { font-size: var(--fs-sm); color: #5A6A61; }
 
 /* ---------- 4e. Galerija ---------- */
 .gallery { padding: 0 0 var(--space-xl); }

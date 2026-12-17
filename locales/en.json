@@ -61,12 +61,148 @@
   },
   "menu": {
     "heading": "Menu",
-    "lead": "A selection from our kitchen. Ask your server for the full menu and today's specials.",
-    "group1": "From the river",
-    "group2": "From the grill",
-    "group3": "Home cooking",
-    "dishName": "Dish name",
-    "dishDesc": "Short description: main ingredients and how it's prepared."
+    "lead": "Dishes from our kitchen. Ask your server for prices and today's specials.",
+    "groups": [
+      {
+        "title": "Cold starters",
+        "items": [
+          {
+            "name": "Prosciutto"
+          },
+          {
+            "name": "Cheese aged in sheepskin (sir iz mijeha)"
+          },
+          {
+            "name": "Livno cheese"
+          },
+          {
+            "name": "Kajmak",
+            "desc": "Rich clotted cream cheese"
+          },
+          {
+            "name": "Uštipci",
+            "desc": "Fried dough balls"
+          },
+          {
+            "name": "Cold platter for two",
+            "desc": "Prosciutto, Livno cheese, kajmak, uštipci"
+          }
+        ]
+      },
+      {
+        "title": "Soups",
+        "items": [
+          {
+            "name": "Beef soup"
+          },
+          {
+            "name": "Tomato soup"
+          },
+          {
+            "name": "Chicken soup"
+          }
+        ]
+      },
+      {
+        "title": "From the grill",
+        "items": [
+          {
+            "name": "Ćevapi",
+            "desc": "Grilled minced-meat rolls"
+          },
+          {
+            "name": "Pljeskavica",
+            "desc": "Grilled meat patty"
+          },
+          {
+            "name": "Chicken fillets"
+          },
+          {
+            "name": "Boneless chicken drumsticks"
+          },
+          {
+            "name": "Sausages"
+          },
+          {
+            "name": "Grill platter for two",
+            "desc": "Sausages, ćevapi, boneless drumsticks, chicken fillets, veal skewers"
+          }
+        ]
+      },
+      {
+        "title": "Fish",
+        "items": [
+          {
+            "name": "Grilled trout"
+          },
+          {
+            "name": "Trout in corn flour"
+          },
+          {
+            "name": "Grilled squid"
+          },
+          {
+            "name": "Grilled eel"
+          },
+          {
+            "name": "Fish platter for two"
+          }
+        ]
+      },
+      {
+        "title": "Salads",
+        "items": [
+          {
+            "name": "Tomato salad"
+          },
+          {
+            "name": "Cabbage salad"
+          },
+          {
+            "name": "Cucumber salad"
+          },
+          {
+            "name": "Mixed salad"
+          },
+          {
+            "name": "Green salad"
+          },
+          {
+            "name": "Shopska salad",
+            "desc": "Mixed salad with cheese"
+          }
+        ]
+      },
+      {
+        "title": "Desserts",
+        "items": [
+          {
+            "name": "Crêpes",
+            "desc": "Chocolate or jam"
+          },
+          {
+            "name": "Cake of the day"
+          }
+        ]
+      },
+      {
+        "title": "Breakfast",
+        "items": [
+          {
+            "name": "Fried eggs"
+          },
+          {
+            "name": "Prosciutto omelette"
+          },
+          {
+            "name": "Cheese omelette"
+          },
+          {
+            "name": "Prosciutto and cheese omelette"
+          }
+        ]
+      }
+    ]
   },
   "gallery": {
     "heading": "Gallery",
@@ -76,8 +212,7 @@
     "alt": {
       "vrt": "Garden with a flower-decorated bicycle and tables under the willows",
       "odozgo": "View from above of the terrace and the river",
-      "livada": "Meadow with a large willow and the mountain behind",
-      "slikari": "Guests painting in the garden"
+      "livada": "Meadow with a large willow and the mountain behind"
     }
   },
   "contact": {

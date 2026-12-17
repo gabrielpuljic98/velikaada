@@ -173,33 +173,76 @@
     <section class="menu" id="menu" aria-labelledby="menu-heading">
       <div class="menu__head">
         <h2 class="menu__heading" id="menu-heading">Speisekarte</h2>
-        <p class="menu__lead">Eine Auswahl aus unserer Küche. Die vollständige Karte und das Tagesangebot erhalten Sie bei unserem Service.</p>
+        <p class="menu__lead">Gerichte aus unserer Küche. Preise und Tagesangebot erfahren Sie bei unserem Service.</p>
       </div>
 
-      <!-- ZAMIJENI: stvarna jela i cijene (u locales/*.json dodaj ključeve za svako jelo) -->
+      <!-- Jela se uređuju u locales/*.json pod "menu.groups"; build.js ih pretvara u HTML -->
       <div class="menu__columns">
         <div class="menu__group">
-          <h3 class="menu__group-title">Aus dem Fluss</h3>
+          <h3 class="menu__group-title">Kalte Vorspeisen</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
+            <li class="dish"><span class="dish__name">Rohschinken (Pršut)</span></li>
+            <li class="dish"><span class="dish__name">Schlauchkäse (Sir iz mijeha)</span></li>
+            <li class="dish"><span class="dish__name">Livno-Käse</span></li>
+            <li class="dish"><span class="dish__name">Kajmak</span><span class="dish__desc">Cremiger Rahmkäse</span></li>
+            <li class="dish"><span class="dish__name">Uštipci</span><span class="dish__desc">Frittierte Teigbällchen</span></li>
+            <li class="dish"><span class="dish__name">Kalte Platte für zwei</span><span class="dish__desc">Rohschinken, Livno-Käse, Kajmak, Uštipci</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Suppen</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Rindsuppe</span></li>
+            <li class="dish"><span class="dish__name">Tomatensuppe</span></li>
+            <li class="dish"><span class="dish__name">Hühnersuppe</span></li>
           </ul>
         </div>
         <div class="menu__group">
           <h3 class="menu__group-title">Vom Grill</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
+            <li class="dish"><span class="dish__name">Ćevapi</span><span class="dish__desc">Gegrillte Hackfleischröllchen</span></li>
+            <li class="dish"><span class="dish__name">Pljeskavica</span><span class="dish__desc">Gegrilltes Hacksteak</span></li>
+            <li class="dish"><span class="dish__name">Hähnchenfilets</span></li>
+            <li class="dish"><span class="dish__name">Entbeinte Hähnchenkeulen</span></li>
+            <li class="dish"><span class="dish__name">Grillwürste</span></li>
+            <li class="dish"><span class="dish__name">Grillplatte für zwei</span><span class="dish__desc">Grillwürste, Ćevapi, entbeinte Hähnchenkeulen, Hähnchenfilets, Kalbsspieße</span></li>
           </ul>
         </div>
         <div class="menu__group">
-          <h3 class="menu__group-title">Hausmannskost</h3>
+          <h3 class="menu__group-title">Fisch</h3>
           <ul class="menu__list">
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
-            <li class="dish"><span class="dish__name">Name des Gerichts</span><span class="dish__price">00 KM</span><span class="dish__desc">Kurzbeschreibung: Hauptzutaten und Zubereitung.</span></li>
+            <li class="dish"><span class="dish__name">Forelle vom Grill</span></li>
+            <li class="dish"><span class="dish__name">Forelle in Maismehl</span></li>
+            <li class="dish"><span class="dish__name">Gegrillte Kalmare</span></li>
+            <li class="dish"><span class="dish__name">Aal vom Grill</span></li>
+            <li class="dish"><span class="dish__name">Fischplatte für zwei</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Salate</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Tomatensalat</span></li>
+            <li class="dish"><span class="dish__name">Krautsalat</span></li>
+            <li class="dish"><span class="dish__name">Gurkensalat</span></li>
+            <li class="dish"><span class="dish__name">Gemischter Salat</span></li>
+            <li class="dish"><span class="dish__name">Grüner Salat</span></li>
+            <li class="dish"><span class="dish__name">Schopska-Salat</span><span class="dish__desc">Gemischter Salat mit Käse</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Desserts</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Palatschinken</span><span class="dish__desc">Schokolade oder Marmelade</span></li>
+            <li class="dish"><span class="dish__name">Kuchen des Tages</span></li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3 class="menu__group-title">Frühstück</h3>
+          <ul class="menu__list">
+            <li class="dish"><span class="dish__name">Spiegeleier</span></li>
+            <li class="dish"><span class="dish__name">Omelett mit Rohschinken</span></li>
+            <li class="dish"><span class="dish__name">Käseomelett</span></li>
+            <li class="dish"><span class="dish__name">Omelett mit Rohschinken und Käse</span></li>
           </ul>
         </div>
       </div>
@@ -220,7 +263,6 @@
         <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-vrt-800.webp" srcset="../assets/images/galerija-vrt-800.webp 800w, ../assets/images/galerija-vrt-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Garten mit blumengeschmücktem Fahrrad und Tischen unter Weiden" width="1600" height="1065" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-odozgo-800.webp" srcset="../assets/images/galerija-odozgo-800.webp 800w, ../assets/images/galerija-odozgo-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Blick von oben auf die Terrasse und den Fluss" width="1600" height="847" loading="lazy"></li>
         <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-livada-800.webp" srcset="../assets/images/galerija-livada-800.webp 800w, ../assets/images/galerija-livada-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Wiese mit großer Weide und dem Berg im Hintergrund" width="1600" height="903" loading="lazy"></li>
-        <li class="gallery__item gallery__item--wide"><img src="../assets/images/galerija-slikari-800.webp" srcset="../assets/images/galerija-slikari-800.webp 800w, ../assets/images/galerija-slikari-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 50vw" alt="Gäste beim Malen im Garten" width="1600" height="1065" loading="lazy"></li>
       </ul>
     </section>
 

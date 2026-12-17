@@ -61,12 +61,144 @@
   },
   "menu": {
     "heading": "Jelovnik",
-    "lead": "Izbor iz naše kuhinje. Cijeli jelovnik i dnevnu ponudu pitajte konobara.",
-    "group1": "Iz rijeke",
-    "group2": "S roštilja",
-    "group3": "Domaća kuhinja",
-    "dishName": "Naziv jela",
-    "dishDesc": "Kratak opis: glavni sastojci i način pripreme."
+    "lead": "Jela iz naše kuhinje. Cijene i dnevnu ponudu pitajte konobara.",
+    "groups": [
+      {
+        "title": "Hladna predjela",
+        "items": [
+          {
+            "name": "Pršut"
+          },
+          {
+            "name": "Sir iz mijeha"
+          },
+          {
+            "name": "Livanjski sir"
+          },
+          {
+            "name": "Kajmak"
+          },
+          {
+            "name": "Uštipci"
+          },
+          {
+            "name": "Hladna plata za dvoje",
+            "desc": "Pršut, livanjski sir, kajmak, uštipci"
+          }
+        ]
+      },
+      {
+        "title": "Juhe",
+        "items": [
+          {
+            "name": "Goveđa juha"
+          },
+          {
+            "name": "Paradajz juha"
+          },
+          {
+            "name": "Pileća juha"
+          }
+        ]
+      },
+      {
+        "title": "Jela s roštilja",
+        "items": [
+          {
+            "name": "Ćevapi"
+          },
+          {
+            "name": "Pljeskavica"
+          },
+          {
+            "name": "Pileći fileti"
+          },
+          {
+            "name": "Otkošteni batak"
+          },
+          {
+            "name": "Kobasice"
+          },
+          {
+            "name": "Roštilj plata za dvoje",
+            "desc": "Kobasice, ćevapi, otkošteni batak, pileći fileti, teleći ražnjići"
+          }
+        ]
+      },
+      {
+        "title": "Riba",
+        "items": [
+          {
+            "name": "Pastrmka sa žara"
+          },
+          {
+            "name": "Pastrmka u purinom brašnu"
+          },
+          {
+            "name": "Lignje s roštilja"
+          },
+          {
+            "name": "Jegulja sa žara"
+          },
+          {
+            "name": "Riblja plata za dvoje"
+          }
+        ]
+      },
+      {
+        "title": "Salate",
+        "items": [
+          {
+            "name": "Paradajz salata"
+          },
+          {
+            "name": "Kupus salata"
+          },
+          {
+            "name": "Krastavac salata"
+          },
+          {
+            "name": "Miješana salata"
+          },
+          {
+            "name": "Zelena salata"
+          },
+          {
+            "name": "Šopska salata",
+            "desc": "Miješana salata sa sirom"
+          }
+        ]
+      },
+      {
+        "title": "Deserti",
+        "items": [
+          {
+            "name": "Palačinke",
+            "desc": "Čokolada ili džem"
+          },
+          {
+            "name": "Kolač dana"
+          }
+        ]
+      },
+      {
+        "title": "Doručak",
+        "items": [
+          {
+            "name": "Jaja na oko"
+          },
+          {
+            "name": "Omlet s pršutom"
+          },
+          {
+            "name": "Omlet sa sirom"
+          },
+          {
+            "name": "Omlet s pršutom i sirom"
+          }
+        ]
+      }
+    ]
   },
   "gallery": {
     "heading": "Galerija",
@@ -76,8 +208,7 @@
     "alt": {
       "vrt": "Vrt s biciklom ukrašenim cvijećem i stolovima ispod vrba",
       "odozgo": "Pogled odozgo na terasu i rijeku",
-      "livada": "Livada s velikom vrbom i planinom u pozadini",
-      "slikari": "Gosti slikaju u vrtu"
+      "livada": "Livada s velikom vrbom i planinom u pozadini"
     }
   },
   "contact": {
