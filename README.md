@@ -88,11 +88,11 @@ Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, sman
 
 ## Šta još treba (placeholderi)
 
-- [ ] Tekst priče i godine za svako poglavlje
-- [ ] Fotografije za priču (po jedna za svako poglavlje, idealno stare fotografije s početaka)
+- [ ] Priča: potvrditi 2014. i dopisati godinu otvaranja (tekst napisan prema članku Hercegovka.net, 12.10.2022.)
+- [ ] Fotografije za poglavlja 1–3 priče (zgarište, povratak, gradnja); 4. već ima fotografiju
 - [ ] Fotografije hrane za jelovnik/galeriju
 - [ ] Jelovnik: jela i cijene
-- [ ] Adresa, radno vrijeme, telefon
+- [ ] Adresa (ulica i broj), telefon; provjeriti radno vrijeme 09–23
 - [ ] Google Maps embed u `.contact__map`
 - [ ] Linkovi na Instagram / Facebook
 - [ ] Favicon i slika za dijeljenje (Open Graph)

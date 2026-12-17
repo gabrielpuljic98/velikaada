@@ -6,7 +6,7 @@
   },
   "meta": {
     "title": "Velika ada — restoran uz vodu",
-    "description": "Restoran Velika ada — domaća kuhinja u prirodi, uz samu vodu.",
+    "description": "Restoran Velika ada u Blagaju — domaća kuhinja u zelenoj oazi na rijeci Buni.",
     "ogLocale": "hr_HR"
   },
   "a11y": {
@@ -27,36 +27,36 @@
   },
   "hero": {
     "alt": "Terasa sa stolovima ispod vrba, uz samu rijeku",
-    "text": "Domaća kuhinja u prirodi, uz samu vodu.",
+    "text": "Domaća kuhinja u zelenoj oazi na rijeci Buni, u Blagaju.",
     "storyLink": "Pročitajte kako je sve počelo",
     "logoAlt": "Restoran Velika ada"
   },
   "story": {
     "heading": "Kako je nastala Velika ada",
-    "lead": "Svako mjesto ima svoj početak. Ovo je naš, od prvog dana do danas.",
+    "lead": "Velika ada nije nastala na praznom mjestu, nego na zgarištu obiteljske kuće.",
     "c1": {
-      "gauge": "Početak",
-      "label": "[godina]",
-      "title": "Kako je sve počelo",
-      "text": "Ovdje ide priča o samom početku: tko je prvi došao na ovo mjesto i zašto baš ovdje, uz vodu. Dopunit ćemo kad prikupiš detalje."
+      "gauge": "Zgarište",
+      "label": "Nekad",
+      "title": "Kuća koje više nema",
+      "text": "Na ovom imanju uz Bunu nekada je stajala kuća obitelji Puljić. Požar je od nje ostavio samo zgarište."
     },
     "c2": {
-      "gauge": "Prvi gosti",
-      "label": "[godina]",
-      "title": "Prvi stolovi uz vodu",
-      "text": "Ovdje ide priča o prvim gostima: kako su saznali za vas, što se prvo kuhalo i kako je izgledao prvi dan."
+      "gauge": "Povratak",
+      "label": "2014.",
+      "title": "Povratak na imanje",
+      "text": "Obitelj se odlučila vratiti na svoje imanje. Umjesto da prvo obnove dom, krenuli su od restorana."
     },
     "c3": {
-      "gauge": "Rast",
-      "label": "[godina]",
-      "title": "Mjesto se širi",
-      "text": "Ovdje ide priča o tome kako je restoran rastao: nova terasa, nova jela, ljudi koji su postali dio ekipe."
+      "gauge": "Gradnja",
+      "label": "[godina otvaranja]",
+      "title": "Danju i noću",
+      "text": "Početak je bio težak i neizvjestan. Restoran je nastao upornim radom cijele obitelji, danju i noću, a tek nakon njega i nova obiteljska kuća."
     },
     "c4": {
       "gauge": "Danas",
       "label": "Danas",
       "title": "Velika ada danas",
-      "text": "Ovdje ide kako restoran izgleda danas i po čemu ga gosti pamte."
+      "text": "Danas je Velika ada zelena oaza u Blagaju: šum Bune, pjev ptica, vrbe i puno cvijeća. Mjesto za obiteljske i poslovne ručkove, večere i proslave."
     }
   },
   "menu": {
@@ -85,9 +85,9 @@
     "lead": "Za veće grupe i proslave preporučujemo rezervaciju dan ranije.",
     "call": "Nazovite za rezervaciju",
     "addressLabel": "Adresa",
-    "address": "[Ulica i broj]<br>[Mjesto], Bosna i Hercegovina",
+    "address": "[Ulica i broj]<br>Blagaj, Bosna i Hercegovina",
     "hoursLabel": "Radno vrijeme",
-    "hours": "Pon – Pet: [00–00]<br>Sub – Ned: [00–00]",
+    "hours": "Svaki dan: 09:00 – 23:00",
     "phoneLabel": "Telefon",
     "map": "Ovdje ide karta s lokacijom."
   },

@@ -6,7 +6,7 @@
   },
   "meta": {
     "title": "Velika ada — Restaurant by the water",
-    "description": "Velika ada restaurant — home-style cooking in nature, right by the water.",
+    "description": "Velika ada restaurant in Blagaj — home-style cooking in a green oasis on the river Buna.",
     "ogLocale": "en_US"
   },
   "a11y": {
@@ -27,36 +27,36 @@
   },
   "hero": {
     "alt": "Terrace with tables under the willows, right by the river",
-    "text": "Home-style cooking in nature, right by the water.",
+    "text": "Home-style cooking in a green oasis on the river Buna, in Blagaj.",
     "storyLink": "Read how it all began",
     "logoAlt": "Velika ada restaurant"
   },
   "story": {
     "heading": "How Velika ada began",
-    "lead": "Every place has a beginning. This is ours, from the first day to today.",
+    "lead": "Velika ada wasn't built on empty land, but on the ruins of a family home.",
     "c1": {
-      "gauge": "Beginning",
-      "label": "[year]",
-      "title": "How it all began",
-      "text": "This is where the story of the very beginning goes: who came here first and why this spot by the water. We'll fill it in once the details are collected."
+      "gauge": "Ruins",
+      "label": "Before",
+      "title": "A house that burned down",
+      "text": "A family house once stood on this land by the Buna, home to the Puljić family. A fire left nothing of it but ruins."
     },
     "c2": {
-      "gauge": "First guests",
-      "label": "[year]",
-      "title": "The first tables by the water",
-      "text": "This is where the story of the first guests goes: how they found out about the place, what was cooked first and what the first day looked like."
+      "gauge": "Return",
+      "label": "2014",
+      "title": "Coming back",
+      "text": "The family decided to return to their land. Instead of rebuilding their home first, they started with a restaurant."
     },
     "c3": {
-      "gauge": "Growing",
-      "label": "[year]",
-      "title": "The place grows",
-      "text": "This is where the story of how the restaurant grew goes: a new terrace, new dishes, people who became part of the team."
+      "gauge": "Building",
+      "label": "[opening year]",
+      "title": "Day and night",
+      "text": "The start was hard and uncertain. The restaurant grew out of the whole family's stubborn work, day and night, and only after it came a new family home."
     },
     "c4": {
       "gauge": "Today",
       "label": "Today",
       "title": "Velika ada today",
-      "text": "This is where we describe the restaurant today and what guests remember it for."
+      "text": "Today Velika ada is a green oasis in Blagaj: the sound of the Buna, birdsong, willows and plenty of flowers. A place for family and business lunches, dinners and celebrations."
     }
   },
   "menu": {
@@ -85,9 +85,9 @@
     "lead": "For larger groups and celebrations, we recommend booking a day ahead.",
     "call": "Call to book",
     "addressLabel": "Address",
-    "address": "[Street and number]<br>[Town], Bosnia and Herzegovina",
+    "address": "[Street and number]<br>Blagaj, Bosnia and Herzegovina",
     "hoursLabel": "Opening hours",
-    "hours": "Mon – Fri: [00–00]<br>Sat – Sun: [00–00]",
+    "hours": "Every day: 09:00 – 23:00",
     "phoneLabel": "Phone",
     "map": "The location map goes here."
   },
