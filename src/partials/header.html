@@ -1,0 +1,27 @@
+  <a class="skip-link" href="#main">{{a11y.skip}}</a>
+
+  <!-- ============ ZAGLAVLJE ============ -->
+  <header class="site-header">
+    <a class="site-header__logo" href="{{home}}" aria-label="Velika ada">
+      <span class="site-header__mark"></span>
+      <span class="site-header__word"></span>
+    </a>
+
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+            data-label-open="{{a11y.menuOpen}}" data-label-close="{{a11y.menuClose}}">
+      <span class="visually-hidden">{{a11y.menuOpen}}</span>
+      <span class="site-header__toggle-bar"></span>
+      <span class="site-header__toggle-bar"></span>
+    </button>
+
+    <nav class="site-nav" id="main-nav" aria-label="{{a11y.navLabel}}">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="{{homeAnchor}}#story">{{nav.story}}</a></li>
+        <li><a class="site-nav__link" href="{{homeAnchor}}#menu">{{nav.menu}}</a></li>
+        <li><a class="site-nav__link" href="{{homeAnchor}}#gallery">{{nav.gallery}}</a></li>
+        <li><a class="site-nav__link" href="{{homeAnchor}}#contact">{{nav.contact}}</a></li>
+      </ul>
+{{langSwitch}}
+      <a class="btn btn--small" href="{{reserveLink}}">{{cta.book}}</a>
+    </nav>
+  </header>

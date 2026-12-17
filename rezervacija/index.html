@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- GENERIRANO iz src/pages/rezervacija.html + locales/en.json. Ne uređuj ručno — pokreni: node build.js -->
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a table — Velika ada, Blagaj</title>
+  <meta name="description" content="Book a table at Velika ada restaurant in Blagaj, on the river Buna.">
+  <meta name="theme-color" content="#1C4837">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Book a table — Velika ada, Blagaj">
+  <meta property="og:description" content="Book a table at Velika ada restaurant in Blagaj, on the river Buna.">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://gabrielpuljic98.github.io/velikaada/rezervacija/">
+  <link rel="alternate" hreflang="hr" href="https://gabrielpuljic98.github.io/velikaada/hr/rezervacija/">
+  <link rel="alternate" hreflang="de" href="https://gabrielpuljic98.github.io/velikaada/de/rezervacija/">
+  <link rel="alternate" hreflang="x-default" href="https://gabrielpuljic98.github.io/velikaada/rezervacija/">
+
+  <!-- Kad se JS učita, "no-js" postaje "js". CSS koristi ovo da sakrije stvari samo ako će ih JS kasnije prikazati. -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+  <script id="res-config" type="application/json">{"_upute":"Postavke rezervacija. Nakon izmjene pokreni: node build.js. Objašnjenje svake postavke je u README.md (odjeljak Rezervacije).","email":{"provider":"web3forms","endpoint":"https://api.web3forms.com/submit","accessKey":""},"phone":"+38700000000","phoneDisplay":"+387 00 000 000","timeZone":"Europe/Sarajevo","slotMinutes":30,"minNoticeHours":2,"maxDaysAhead":90,"maxPartySize":12,"lastSeatingMinutesBeforeClose":90,"openingHours":{"mon":{"open":"09:00","close":"23:00"},"tue":{"open":"09:00","close":"23:00"},"wed":{"open":"09:00","close":"23:00"},"thu":{"open":"09:00","close":"23:00"},"fri":{"open":"09:00","close":"23:00"},"sat":{"open":"09:00","close":"23:00"},"sun":{"open":"09:00","close":"23:00"}},"closedDates":[],"closedRanges":[],"lang":"en"}</script>
+  <script src="../js/rezervacija.js" defer></script>
+</head>
+<body class="page--sub">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ ZAGLAVLJE ============ -->
+  <header class="site-header">
+    <a class="site-header__logo" href="../" aria-label="Velika ada">
+      <span class="site-header__mark"></span>
+      <span class="site-header__word"></span>
+    </a>
+
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+            data-label-open="Open menu" data-label-close="Close menu">
+      <span class="visually-hidden">Open menu</span>
+      <span class="site-header__toggle-bar"></span>
+      <span class="site-header__toggle-bar"></span>
+    </button>
+
+    <nav class="site-nav" id="main-nav" aria-label="Main menu">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../#story">Our story</a></li>
+        <li><a class="site-nav__link" href="../#menu">Menu</a></li>
+        <li><a class="site-nav__link" href="../#gallery">Gallery</a></li>
+        <li><a class="site-nav__link" href="../#contact">Contact</a></li>
+      </ul>
+      <ul class="lang-switch" aria-label="Choose language">
+        <li><a class="lang-switch__link" href="../rezervacija/" hreflang="en" lang="en" title="English" aria-current="page">EN</a></li>
+        <li><a class="lang-switch__link" href="../hr/rezervacija/" hreflang="hr" lang="hr" title="Hrvatski">HR</a></li>
+        <li><a class="lang-switch__link" href="../de/rezervacija/" hreflang="de" lang="de" title="Deutsch">DE</a></li>
+      </ul>
+      <a class="btn btn--small" href="../rezervacija/">Book a table</a>
+    </nav>
+  </header>
+
+  <main id="main" class="res">
+    <div class="res__inner">
+      <div class="res__intro">
+        <h1 class="res__heading">Book a table</h1>
+        <p class="res__lead">Choose a date, time and number of guests. We confirm every booking by phone or email.</p>
+      </div>
+
+      <noscript>
+        <p class="res__notice">To book online, turn on JavaScript or call us: <a href="tel:+38700000000">+387 00 000 000</a></p>
+      </noscript>
+
+      <!-- Obrazac je skriven dok se JS ne učita (bez JS-a ostaje samo telefon iznad) -->
+      <form class="res__form" data-res-form novalidate hidden>
+        <div class="res__grid">
+
+          <fieldset class="res__step res__step--date">
+            <legend class="res__legend"><span class="res__num">1</span>Date</legend>
+            <div class="cal" data-cal>
+              <div class="cal__head">
+                <button class="cal__nav" type="button" data-cal-prev aria-label="Previous month">‹</button>
+                <p class="cal__month" data-cal-month aria-live="polite"></p>
+                <button class="cal__nav" type="button" data-cal-next aria-label="Next month">›</button>
+              </div>
+              <div class="cal__weekdays" data-cal-weekdays aria-hidden="true"></div>
+              <div class="cal__days" data-cal-days role="group" aria-label="Date"></div>
+            </div>
+          </fieldset>
+
+          <div class="res__side">
+            <fieldset class="res__step">
+              <legend class="res__legend"><span class="res__num">2</span>Guests</legend>
+              <div class="stepper">
+                <button class="stepper__btn" type="button" data-guests-dec aria-label="Fewer guests">−</button>
+                <output class="stepper__value" data-guests-out aria-live="polite"></output>
+                <button class="stepper__btn" type="button" data-guests-inc aria-label="More guests">+</button>
+              </div>
+              <p class="res__hint" data-large-group hidden>For groups larger than {n}, please call us so we can prepare the space: <a href="tel:+38700000000">+387 00 000 000</a></p>
+            </fieldset>
+
+            <fieldset class="res__step">
+              <legend class="res__legend"><span class="res__num">3</span>Time</legend>
+              <div class="slots" data-slots></div>
+              <p class="res__hint" data-slots-hint>Choose a date first.</p>
+            </fieldset>
+
+            <fieldset class="res__step">
+              <legend class="res__legend"><span class="res__num">4</span>Your details</legend>
+              <div class="field">
+                <label class="field__label" for="res-name">Full name</label>
+                <input class="field__input" id="res-name" name="name" type="text" autocomplete="name" required>
+                <p class="field__error" data-error-for="name" hidden>Enter your name.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="res-phone">Phone</label>
+                <input class="field__input" id="res-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+                <p class="field__error" data-error-for="phone" hidden>Enter a phone number.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="res-email">Email</label>
+                <input class="field__input" id="res-email" name="email" type="email" autocomplete="email" required>
+                <p class="field__error" data-error-for="email" hidden>This email address isn't valid.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="res-note">Note (optional)</label>
+                <textarea class="field__input" id="res-note" name="note" rows="3" placeholder="e.g. celebration, high chair, table in the shade"></textarea>
+              </div>
+              <!-- Zamka za botove: ljudi ovo polje ne vide -->
+              <input class="res__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="res__summary">
+          <p class="res__summary-text" data-summary aria-live="polite">Choose a date and time.</p>
+          <button class="btn res__submit" type="submit" data-submit>Send booking request</button>
+          <p class="res__privacy">We only use your details for this booking.</p>
+          <p class="res__status" data-status role="alert" hidden></p>
+        </div>
+      </form>
+
+      <div class="res__done" data-res-done hidden tabindex="-1">
+        <h2 class="res__done-title">Request sent</h2>
+        <p class="res__done-summary" data-done-summary></p>
+        <p>Thank you! Your booking isn't confirmed yet. We'll get back to you by phone or email as soon as possible.</p>
+        <p class="res__done-actions">
+          <button class="btn" type="button" data-again>New booking</button>
+          <a class="hero__link res__home" href="../">Back to home</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tekstovi koje JS koristi (prevedeni) -->
+  <template data-res-text
+    data-guests-one="guest" data-guests-few="guests" data-guests-other="guests"
+    data-closed-day="We don't take bookings on this day." data-no-slots="No times left for this day." data-pick-date="Choose a date first."
+    data-summary-empty="Choose a date and time." data-submit="Send booking request" data-sending="Sending…"
+    data-err-date="Choose a date." data-err-time="Choose a time." data-err-send="The request wasn't sent. Check your connection and try again, or call us:"
+    data-not-configured="Online booking isn't switched on yet. To book, please call us:"></template>
+
+  <footer class="site-footer">
+    <img class="site-footer__logo" src="../assets/logo/logo-cream.svg" alt="Velika ada" width="1000" height="785" loading="lazy">
+    <ul class="site-footer__links">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+    </ul>
+    <p class="site-footer__copy">© <span data-year></span> Velika ada Restaurant</p>
+  </footer>
+</body>
+</html>

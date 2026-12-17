@@ -1,0 +1,107 @@
+{{> head}}
+<body class="page--sub">
+{{> header}}
+
+  <main id="main" class="res">
+    <div class="res__inner">
+      <div class="res__intro">
+        <h1 class="res__heading">{{res.heading}}</h1>
+        <p class="res__lead">{{res.lead}}</p>
+      </div>
+
+      <noscript>
+        <p class="res__notice">{{res.noscript}} <a href="tel:{{resPhone}}">{{resPhoneDisplay}}</a></p>
+      </noscript>
+
+      <!-- Obrazac je skriven dok se JS ne učita (bez JS-a ostaje samo telefon iznad) -->
+      <form class="res__form" data-res-form novalidate hidden>
+        <div class="res__grid">
+
+          <fieldset class="res__step res__step--date">
+            <legend class="res__legend"><span class="res__num">1</span>{{res.date}}</legend>
+            <div class="cal" data-cal>
+              <div class="cal__head">
+                <button class="cal__nav" type="button" data-cal-prev aria-label="{{res.prevMonth}}">‹</button>
+                <p class="cal__month" data-cal-month aria-live="polite"></p>
+                <button class="cal__nav" type="button" data-cal-next aria-label="{{res.nextMonth}}">›</button>
+              </div>
+              <div class="cal__weekdays" data-cal-weekdays aria-hidden="true"></div>
+              <div class="cal__days" data-cal-days role="group" aria-label="{{res.date}}"></div>
+            </div>
+          </fieldset>
+
+          <div class="res__side">
+            <fieldset class="res__step">
+              <legend class="res__legend"><span class="res__num">2</span>{{res.guests}}</legend>
+              <div class="stepper">
+                <button class="stepper__btn" type="button" data-guests-dec aria-label="{{res.fewer}}">−</button>
+                <output class="stepper__value" data-guests-out aria-live="polite"></output>
+                <button class="stepper__btn" type="button" data-guests-inc aria-label="{{res.more}}">+</button>
+              </div>
+              <p class="res__hint" data-large-group hidden>{{res.largeGroup}} <a href="tel:{{resPhone}}">{{resPhoneDisplay}}</a></p>
+            </fieldset>
+
+            <fieldset class="res__step">
+              <legend class="res__legend"><span class="res__num">3</span>{{res.time}}</legend>
+              <div class="slots" data-slots></div>
+              <p class="res__hint" data-slots-hint>{{res.pickDateFirst}}</p>
+            </fieldset>
+
+            <fieldset class="res__step">
+              <legend class="res__legend"><span class="res__num">4</span>{{res.details}}</legend>
+              <div class="field">
+                <label class="field__label" for="res-name">{{res.name}}</label>
+                <input class="field__input" id="res-name" name="name" type="text" autocomplete="name" required>
+                <p class="field__error" data-error-for="name" hidden>{{res.errName}}</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="res-phone">{{res.phone}}</label>
+                <input class="field__input" id="res-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+                <p class="field__error" data-error-for="phone" hidden>{{res.errPhone}}</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="res-email">{{res.email}}</label>
+                <input class="field__input" id="res-email" name="email" type="email" autocomplete="email" required>
+                <p class="field__error" data-error-for="email" hidden>{{res.errEmail}}</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="res-note">{{res.note}}</label>
+                <textarea class="field__input" id="res-note" name="note" rows="3" placeholder="{{res.notePlaceholder}}"></textarea>
+              </div>
+              <!-- Zamka za botove: ljudi ovo polje ne vide -->
+              <input class="res__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="res__summary">
+          <p class="res__summary-text" data-summary aria-live="polite">{{res.summaryEmpty}}</p>
+          <button class="btn res__submit" type="submit" data-submit>{{res.submit}}</button>
+          <p class="res__privacy">{{res.privacy}}</p>
+          <p class="res__status" data-status role="alert" hidden></p>
+        </div>
+      </form>
+
+      <div class="res__done" data-res-done hidden tabindex="-1">
+        <h2 class="res__done-title">{{res.doneTitle}}</h2>
+        <p class="res__done-summary" data-done-summary></p>
+        <p>{{res.doneText}}</p>
+        <p class="res__done-actions">
+          <button class="btn" type="button" data-again>{{res.doneAgain}}</button>
+          <a class="hero__link res__home" href="{{home}}">{{res.backHome}}</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tekstovi koje JS koristi (prevedeni) -->
+  <template data-res-text
+    data-guests-one="{{res.guestsOne}}" data-guests-few="{{res.guestsFew}}" data-guests-other="{{res.guestsOther}}"
+    data-closed-day="{{res.closedDay}}" data-no-slots="{{res.noSlots}}" data-pick-date="{{res.pickDateFirst}}"
+    data-summary-empty="{{res.summaryEmpty}}" data-submit="{{res.submit}}" data-sending="{{res.sending}}"
+    data-err-date="{{res.errDate}}" data-err-time="{{res.errTime}}" data-err-send="{{res.errSend}}"
+    data-not-configured="{{res.notConfigured}}"></template>
+
+{{> footer}}
+</body>
+</html>

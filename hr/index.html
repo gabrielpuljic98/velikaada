@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GENERIRANO iz src/template.html + locales/hr.json. Ne uređuj ručno — pokreni: node build.js -->
+<!-- GENERIRANO iz src/pages/index.html + locales/hr.json. Ne uređuj ručno — pokreni: node build.js -->
 <html lang="hr" class="no-js">
 <head>
   <meta charset="UTF-8">
@@ -25,13 +25,14 @@
 
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/main.js" defer></script>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Preskoči na sadržaj</a>
 
   <!-- ============ ZAGLAVLJE ============ -->
   <header class="site-header">
-    <a class="site-header__logo" href="./" aria-label="Velika ada">
+    <a class="site-header__logo" href="../hr/" aria-label="Velika ada">
       <span class="site-header__mark"></span>
       <span class="site-header__word"></span>
     </a>
@@ -55,7 +56,7 @@
         <li><a class="lang-switch__link" href="../hr/" hreflang="hr" lang="hr" title="Hrvatski" aria-current="page">HR</a></li>
         <li><a class="lang-switch__link" href="../de/" hreflang="de" lang="de" title="Deutsch">DE</a></li>
       </ul>
-      <a class="btn btn--small" href="#contact">Rezervirajte stol</a>
+      <a class="btn btn--small" href="../hr/rezervacija/">Rezervirajte stol</a>
     </nav>
   </header>
 
@@ -82,7 +83,7 @@
         </h1>
         <p class="hero__text">Domaća kuhinja u zelenoj oazi na rijeci Buni, u Blagaju.</p>
         <div class="hero__actions">
-          <a class="btn btn--light" href="#contact">Rezervirajte stol</a>
+          <a class="btn btn--light" href="../hr/rezervacija/">Rezervirajte stol</a>
           <a class="hero__link" href="#story">Pročitajte kako je sve počelo</a>
         </div>
       </div>
@@ -149,7 +150,7 @@
                 <span class="chapter__wave" aria-hidden="true"></span>
               </figure>
               <div class="chapter__text">
-                <p class="chapter__label">[godina otvaranja]</p>
+                <p class="chapter__label">2016.</p>
                 <h3 class="chapter__title">Danju i noću</h3>
                 <p>Početak je bio težak i neizvjestan. Restoran je nastao upornim radom cijele obitelji, danju i noću, a tek nakon njega i nova obiteljska kuća.</p>
               </div>
@@ -287,7 +288,7 @@
           <dl class="contact__details">
             <div class="contact__row">
               <dt>Adresa</dt>
-              <dd>[Ulica i broj]<br>Blagaj, Bosna i Hercegovina</dd>
+              <dd>Blagaj 5<br>Blagaj, Bosna i Hercegovina</dd>
             </div>
             <div class="contact__row">
               <dt>Radno vrijeme</dt>
@@ -315,6 +316,5 @@
       <li><a href="#">Facebook</a></li>
     </ul>
     <p class="site-footer__copy">© <span data-year></span> Restoran Velika ada</p>
-  </footer>
-</body>
+  </footer></body>
 </html>

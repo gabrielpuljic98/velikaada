@@ -17,7 +17,7 @@ Direktno otvaranje fajla (`file://`) radi za početnu, ali linkovi na `hr/` i `d
 
 **Važno:** `index.html`, `hr/index.html` i `de/index.html` se **generiraju**. Ne uređuj ih ručno.
 
-1. Struktura i HTML → `src/template.html` (tekst piše kao `{{menu.heading}}`)
+1. Struktura i HTML → `src/pages/*.html` i `src/partials/*.html` (tekst piše kao `{{menu.heading}}`)
 2. Tekst → `locales/*.json`
 3. Pokreni `node build.js` (treba samo Node.js, bez `npm install`)
 4. Commitaj i generirane fajlove, jer ih GitHub Pages servira takve kakvi jesu
@@ -31,9 +31,12 @@ Svaki jezik ima svoju adresu (a ne zamjenu teksta JavaScriptom) jer tako Google 
 ## Struktura
 
 ```
-src/template.html   HTML šablon (ovdje se mijenja struktura)
+src/pages/          stranice: index.html (početna), rezervacija.html
+src/partials/       zajednički dijelovi: head, header, footer
 locales/*.json      prijevodi (en, hr, de)
-build.js            generira index.html, hr/index.html, de/index.html
+config/rezervacije.json  postavke rezervacija
+build.js            generira sve stranice na sva tri jezika
+js/rezervacija.js   kalendar, termini i slanje rezervacija
 css/style.css       stilovi (tokeni boja i fontova su na vrhu fajla)
 js/main.js          meni, scroll animacija priče, paralaksa, galerija
 assets/images/      slike (trenutno placeholderi .svg)
@@ -74,6 +77,44 @@ Na mobitelu i kad korisnik u sistemu uključi smanjene animacije (*reduce motion
 
 **Dodavanje poglavlja:** kopiraj jedan `<li class="chapter">` u `index.html` i dodaj oznaku u `.gauge__labels`. JS sam prepozna broj poglavlja.
 
+## Rezervacije
+
+Stranica: `/rezervacija/` (i `/hr/rezervacija/`, `/de/rezervacija/`). Sva dugmad "Rezervirajte stol" vode na nju.
+
+Gost bira **datum → broj osoba → vrijeme → podatke**. Zahtjev stiže restoranu na email, a restoran ga potvrđuje telefonom ili emailom. Stranica ne zna koliko je stolova zauzeto. To dolazi u fazi 2 (vidi dolje).
+
+### Postavke (`config/rezervacije.json`)
+
+| Postavka | Značenje |
+|---|---|
+| `email.accessKey` | ključ s [web3forms.com](https://web3forms.com) (besplatno). **Dok je prazan, obrazac ne šalje ništa, nego gosta upućuje na telefon.** |
+| `phone`, `phoneDisplay` | broj za poziv (format `+387…`) i kako se prikazuje |
+| `timeZone` | vremenska zona restorana; "danas" i "sada" računaju se po njoj, ne po vremenu gosta |
+| `slotMinutes` | razmak između termina (30 = 12:00, 12:30, …) |
+| `minNoticeHours` | koliko sati unaprijed najranije (2 = u 15:00 prvi termin je 17:00) |
+| `maxDaysAhead` | koliko dana unaprijed se može rezervirati |
+| `maxPartySize` | najveća grupa online; veće grupe dobiju poruku da nazovu |
+| `lastSeatingMinutesBeforeClose` | zadnji termin prije zatvaranja (90 = zatvaranje u 23:00 → zadnji termin 21:30) |
+| `openingHours` | radno vrijeme po danu (`mon`…`sun`); dan postavi na `null` ako je zatvoreno. Zatvaranje iza ponoći (npr. `"close": "01:00"`) radi |
+| `closedDates` | pojedinačni zatvoreni dani, npr. `["2027-01-01", "2027-04-05"]` |
+| `closedRanges` | zatvoreni periodi, npr. `[{ "from": "2027-01-10", "to": "2027-02-28" }]` |
+
+Nakon izmjene: `node build.js`.
+
+### Uključivanje emaila (prije objave)
+
+1. Na [web3forms.com](https://web3forms.com) upiši email restorana i dobiješ **Access Key** (besplatno do 250 poruka mjesečno).
+2. Upiši ga u `config/rezervacije.json` → `email.accessKey` i pokreni `node build.js`.
+3. Pošalji probnu rezervaciju.
+
+Ključ je javan po dizajnu (vidi se u kodu stranice). Može samo slati poruke na tvoj email, ništa drugo. Zaštita od spama: skriveno polje `botcheck`.
+
+Email je uvijek na hrvatskom, bez obzira na jezik gosta, i sadrži polje **"Podaci (JSON)"**: cijelu rezervaciju u strojno čitljivom obliku (`id`, `date`, `time`, `guests`, `name`, `phone`, `email`, `note`, `lang`, `createdAt`).
+
+### Faza 2: NovaKasa
+
+Isti JSON objekt se umjesto (ili uz) emaila sprema u bazu (npr. Supabase), a NovaKasa čita rezervacije iz nje. Na stranici se mijenja samo funkcija za slanje u `js/rezervacija.js`, a kalendar i postavke ostaju isti. Kad je baza tu, mogu se dodati i kapacitet (broj slobodnih stolova po terminu) i automatska potvrda.
+
 ## Jelovnik
 
 Jela su u `locales/*.json` pod `"menu" → "groups"`: svaka grupa ima `title` i listu `items` s `name` i opcionalnim `desc`. Cijene se namjerno ne prikazuju. Novo jelo dodaj u sva tri jezika, pa pokreni `node build.js`.
@@ -94,9 +135,10 @@ Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, sman
 
 ## Šta još treba (placeholderi)
 
-- [ ] Priča: potvrditi 2014. i dopisati godinu otvaranja (tekst napisan prema članku Hercegovka.net, 12.10.2022.)
+- [ ] Priča: potvrditi 2014. (tekst prema članku Hercegovka.net, 12.10.2022.); otvaranje 2016.
 - [ ] Fotografije hrane za jelovnik/galeriju
-- [ ] Adresa (ulica i broj), telefon; provjeriti radno vrijeme 09–23
+- [ ] Telefon (kontakt + `config/rezervacije.json`); potvrditi adresu "Blagaj 5" i radno vrijeme 09–23
+- [ ] Rezervacije: Web3Forms ključ u `config/rezervacije.json`, probna rezervacija
 - [ ] Google Maps embed u `.contact__map`
 - [ ] Linkovi na Instagram / Facebook
 - [ ] Favicon i slika za dijeljenje (Open Graph)

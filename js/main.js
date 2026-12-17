@@ -31,14 +31,15 @@ nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false)
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false); });
 
 /* ---------- Priča: voda koja raste ---------- */
+// Na podstranicama (npr. rezervacija) nema priče ni heroja — sve ispod to provjerava
 const story = document.querySelector('.story');
-const track = story.querySelector('.story__track');
-const chapters = [...story.querySelectorAll('.chapter')];
+const track = story?.querySelector('.story__track');
+const chapters = story ? [...story.querySelectorAll('.chapter')] : [];
 const figures = chapters.map((c) => c.querySelector('.chapter__figure'));
-const gauge = story.querySelector('.gauge');
-const gaugeLabels = [...story.querySelectorAll('.gauge__labels li')];
+const gauge = story?.querySelector('.gauge');
+const gaugeLabels = story ? [...story.querySelectorAll('.gauge__labels li')] : [];
 
-story.style.setProperty('--chapters', chapters.length);
+story?.style.setProperty('--chapters', chapters.length);
 
 function setActive(index) {
   chapters.forEach((c, i) => c.classList.toggle('is-active', i === index));
@@ -82,6 +83,7 @@ function updateStacked() {
 const heroImg = document.querySelector('.hero__img');
 
 function updateHero() {
+  if (!hero) return;   // podstranica: zaglavlje je stalno puno (CSS .page--sub)
   const y = window.scrollY;
   header.classList.toggle('is-solid', y > hero.offsetHeight - 80);
   if (!reducedMotion.matches && y < hero.offsetHeight) {
@@ -95,6 +97,7 @@ let ticking = false;
 
 function update() {
   updateHero();
+  if (!story) { ticking = false; return; }
   if (pinnedQuery.matches) updatePinned();
   else if (!reducedMotion.matches) updateStacked();
   ticking = false;
@@ -108,6 +111,7 @@ function requestUpdate() {
 }
 
 function applyMode() {
+  if (!story) return;
   const pinned = pinnedQuery.matches;
   story.classList.toggle('story--pinned', pinned);
   if (!pinned) {

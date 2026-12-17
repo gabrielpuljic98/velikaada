@@ -4,16 +4,16 @@
    Pokretanje:  node build.js
 
    Šta radi:
-   1. Učita src/template.html (HTML s {{ključevima}})
-   2. Za svaki jezik učita locales/<jezik>.json
-   3. Zamijeni svaki {{ključ}} prijevodom i zapiše:
-        en → index.html      (početna, engleski)
-        hr → hr/index.html
-        de → de/index.html
+   1. Za svaku stranicu iz PAGES učita src/pages/<stranica>.html
+   2. Ubaci zajedničke dijelove: {{> head}}, {{> header}}, {{> footer}} iz src/partials/
+   3. Za svaki jezik zamijeni {{ključeve}} prijevodima iz locales/<jezik>.json
+   4. Zapiše:
+        index       → index.html, hr/index.html, de/index.html
+        rezervacija → rezervacija/index.html, hr/rezervacija/index.html, de/rezervacija/index.html
    Ako u nekom prijevodu fali ključ, build stane i kaže koji.
 
    NE UREĐUJ generirane index.html fajlove ručno — promjene idu u
-   src/template.html ili locales/*.json, pa ponovo pokreni build.
+   src/, locales/*.json ili config/, pa ponovo pokreni build.
    ========================================================================== */
 
 const fs = require('fs');
@@ -26,8 +26,14 @@ const SITE_URL = 'https://gabrielpuljic98.github.io/velikaada/';
 const LANGUAGES = ['en', 'hr', 'de'];
 const DEFAULT_LANG = LANGUAGES[0];
 
+// Stranice: naziv fajla u src/pages/ → podfolder u kojem se objavljuje
+const PAGES = {
+  index: '',
+  rezervacija: 'rezervacija/',
+};
+
 const root = __dirname;
-const template = fs.readFileSync(path.join(root, 'src/template.html'), 'utf8');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 // {"menu": {"heading": "Menu"}} → {"menu.heading": "Menu"}
 function flatten(obj, prefix = '', out = {}) {
@@ -41,29 +47,35 @@ function flatten(obj, prefix = '', out = {}) {
 }
 
 const locales = Object.fromEntries(
-  LANGUAGES.map((code) => [code, JSON.parse(fs.readFileSync(path.join(root, `locales/${code}.json`), 'utf8'))])
+  LANGUAGES.map((code) => [code, JSON.parse(read(`locales/${code}.json`))])
 );
 
-// Putanja do jezika gledano iz root-a: '' za početni, 'hr/' za ostale
-const dirFor = (code) => (code === DEFAULT_LANG ? '' : `${code}/`);
+// Postavke rezervacija se ugrađuju u stranicu, pa ih JS čita bez dodatnog zahtjeva
+const reservationConfig = JSON.parse(read('config/rezervacije.json'));
 
-// Relativni link s jedne jezične stranice na drugu
-function linkBetween(from, to) {
-  const up = from === DEFAULT_LANG ? '' : '../';
-  return up + dirFor(to) || './';
+// Putanja stranice gledano iz root-a, npr. 'hr/rezervacija/'
+const dirFor = (lang, page) => (lang === DEFAULT_LANG ? '' : `${lang}/`) + PAGES[page];
+const depth = (dir) => dir.split('/').filter(Boolean).length;
+
+// Relativni link s jedne stranice na drugu (radi i lokalno i na GitHub Pages)
+function link(from, to) {
+  return '../'.repeat(depth(from)) + to || './';
 }
 
-// <link rel="alternate" hreflang> govori Googleu koje su verzije iste stranice
-const hreflang = [
-  ...LANGUAGES.map((code) => `  <link rel="alternate" hreflang="${code}" href="${SITE_URL}${dirFor(code)}">`),
-  `  <link rel="alternate" hreflang="x-default" href="${SITE_URL}">`,
-].join('\n');
+function hreflang(page) {
+  return [
+    ...LANGUAGES.map((code) => `  <link rel="alternate" hreflang="${code}" href="${SITE_URL}${dirFor(code, page)}">`),
+    `  <link rel="alternate" hreflang="x-default" href="${SITE_URL}${dirFor(DEFAULT_LANG, page)}">`,
+  ].join('\n');
+}
 
-function langSwitch(current, label) {
+// Izbor jezika vodi na ISTU stranicu na drugom jeziku
+function langSwitch(current, page, label) {
+  const here = dirFor(current, page);
   const items = LANGUAGES.map((code) => {
     const { short, name } = locales[code]._language;
     const isCurrent = code === current;
-    return `        <li><a class="lang-switch__link" href="${linkBetween(current, code)}" hreflang="${code}" lang="${code}"`
+    return `        <li><a class="lang-switch__link" href="${link(here, dirFor(code, page))}" hreflang="${code}" lang="${code}"`
       + ` title="${name}"${isCurrent ? ' aria-current="page"' : ''}>${short}</a></li>`;
   });
   return `      <ul class="lang-switch" aria-label="${label}">\n${items.join('\n')}\n      </ul>`;
@@ -87,37 +99,76 @@ ${dishes}
   }).join('\n');
 }
 
+// Ubacuje {{> ime}} iz src/partials/ime.html
+const withPartials = (html) => html.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, name) => read(`src/partials/${name}.html`).replace(/\n$/, ''));
+
+// Varijable koje ovise o stranici
+function pageVars(page, lang, strings, here, base) {
+  if (page === 'index') {
+    return {
+      pageTitle: strings['meta.title'],
+      pageDescription: strings['meta.description'],
+      pageScripts: '',
+      bodyClass: '',
+      menuGroups: menuGroups(locales[lang].menu.groups),
+    };
+  }
+  if (page === 'rezervacija') {
+    // < u JSON-u se escapira da sadržaj ne može zatvoriti <script> tag
+    const json = JSON.stringify({ ...reservationConfig, lang }).replace(/</g, '\\u003c');
+    return {
+      pageTitle: strings['res.metaTitle'],
+      pageDescription: strings['res.metaDescription'],
+      pageScripts: `  <script id="res-config" type="application/json">${json}</script>\n  <script src="${base}js/rezervacija.js" defer></script>`,
+      bodyClass: 'page--sub',
+      resPhone: reservationConfig.phone,
+      resPhoneDisplay: reservationConfig.phoneDisplay,
+    };
+  }
+  return {};
+}
+
 let failed = false;
 
-for (const code of LANGUAGES) {
-  const strings = flatten(locales[code]);
-  const vars = {
-    ...strings,
-    lang: code,
-    base: code === DEFAULT_LANG ? '' : '../',
-    home: './',
-    hreflang,
-    langSwitch: langSwitch(code, strings['a11y.langLabel']),
-    menuGroups: menuGroups(locales[code].menu.groups),
-  };
+for (const [page] of Object.entries(PAGES)) {
+  const template = withPartials(read(`src/pages/${page}.html`));
 
-  const missing = new Set();
-  const html = template.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, key) => {
-    if (!(key in vars)) { missing.add(key); return `{{${key}}}`; }
-    return vars[key];
-  });
+  for (const lang of LANGUAGES) {
+    const strings = flatten(locales[lang]);
+    const here = dirFor(lang, page);
+    const base = '../'.repeat(depth(here));
+    const home = link(here, dirFor(lang, 'index'));
 
-  if (missing.size) {
-    failed = true;
-    console.error(`✗ ${code}: nedostaju prijevodi za: ${[...missing].join(', ')}`);
-    continue;
+    const vars = {
+      ...strings,
+      lang,
+      base,
+      home,
+      homeAnchor: page === 'index' ? '' : home,      // na početnoj "#menu", drugdje "../#menu"
+      reserveLink: link(here, dirFor(lang, 'rezervacija')),
+      hreflang: hreflang(page),
+      langSwitch: langSwitch(lang, page, strings['a11y.langLabel']),
+      ...pageVars(page, lang, strings, here, base),
+    };
+
+    const missing = new Set();
+    const html = template.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, key) => {
+      if (!(key in vars)) { missing.add(key); return `{{${key}}}`; }
+      return vars[key];
+    });
+
+    if (missing.size) {
+      failed = true;
+      console.error(`✗ ${here || '/'} (${lang}): nedostaju ključevi: ${[...missing].join(', ')}`);
+      continue;
+    }
+
+    const outDir = path.join(root, here);
+    fs.mkdirSync(outDir, { recursive: true });
+    const banner = `<!-- GENERIRANO iz src/pages/${page}.html + locales/${lang}.json. Ne uređuj ručno — pokreni: node build.js -->\n`;
+    fs.writeFileSync(path.join(outDir, 'index.html'), html.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner));
+    console.log(`✓ ${lang} → ${here}index.html`);
   }
-
-  const outDir = path.join(root, dirFor(code));
-  fs.mkdirSync(outDir, { recursive: true });
-  const banner = '<!-- GENERIRANO iz src/template.html + locales/' + code + '.json. Ne uređuj ručno — pokreni: node build.js -->\n';
-  fs.writeFileSync(path.join(outDir, 'index.html'), html.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner));
-  console.log(`✓ ${code} → ${path.join(dirFor(code), 'index.html')}`);
 }
 
 process.exit(failed ? 1 : 0);
