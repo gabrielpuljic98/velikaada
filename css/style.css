@@ -446,7 +446,7 @@ a { color: inherit; }
     height: 100svh;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    padding: calc(var(--header-h) + var(--space-sm)) var(--gutter) var(--space-md);
+    padding: calc(var(--header-h) + var(--space-md)) var(--gutter) var(--space-md);
   }
   .story--pinned .gauge { display: none; }
   .story--pinned .story__chapters { align-items: start; }
@@ -454,11 +454,11 @@ a { color: inherit; }
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
     align-items: start;
-    align-content: center;      /* slika + tekst kao jedna cjelina, okomito centrirano */
+    align-content: start;       /* sve slike na istoj visini, pa se tačno preklapaju */
     gap: var(--space-sm);
     max-height: none;
   }
-  .story--pinned .chapter__figure { max-height: 42svh; }
+  .story--pinned .chapter__figure { max-height: 40svh; }
   .story--pinned .chapter__title { font-size: var(--fs-md); margin-bottom: 0.5rem; }
 }
 
