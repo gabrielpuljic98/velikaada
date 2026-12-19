@@ -73,7 +73,7 @@ Fontovi: **Playfair Display** (naslovi) i **Lato** (tekst, debljine 400 i 700), 
 3. Svaka slika dobija CSS varijablu `--fill` (0 → 1). CSS je pretvara u `clip-path: inset(...)`, pa slika "nadolazi kao voda" odozdo.
 4. Vodostaj lijevo dobija `--level` i puni se kako napreduješ.
 
-Na mobitelu i kad korisnik u sistemu uključi smanjene animacije (*reduce motion*), poglavlja idu jedno ispod drugog. Na mobitelu se svaka slika otkriva kad uđe u ekran.
+Na mobitelu radi isto, samo je slika iznad teksta i nema vodostaja. Kad korisnik u sistemu uključi smanjene animacije (*reduce motion*), poglavlja idu jedno ispod drugog, bez animacije.
 
 **Dodavanje poglavlja:** kopiraj jedan `<li class="chapter">` u `index.html` i dodaj oznaku u `.gauge__labels`. JS sam prepozna broj poglavlja.
 

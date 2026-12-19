@@ -8,8 +8,9 @@
 
 const clamp = (value, min = 0, max = 1) => Math.min(Math.max(value, min), max);
 
-// Animiramo veliku priču samo na širim ekranima i ako korisnik nije tražio manje pokreta
-const pinnedQuery = window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+// Priča je "zakačena" na svim ekranima (raspored za mobitel je u CSS-u),
+// osim ako je korisnik u sistemu tražio manje pokreta
+const pinnedQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- Zaglavlje i mobilni meni ---------- */
@@ -68,17 +69,6 @@ function updatePinned() {
   gauge.style.setProperty('--level', progress.toFixed(4));
 }
 
-// Mobitel: svaka slika nadolazi kad uđe u ekran
-function updateStacked() {
-  const vh = window.innerHeight;
-  figures.forEach((fig) => {
-    const top = fig.getBoundingClientRect().top;
-    // 0 kad vrh slike dotakne dno ekrana, 1 kad dođe do 35% visine ekrana
-    const fill = clamp((vh - top) / (vh * 0.65));
-    fig.style.setProperty('--fill', fill.toFixed(4));
-  });
-}
-
 /* ---------- Hero paralaksa ---------- */
 const heroImg = document.querySelector('.hero__img');
 
@@ -99,7 +89,6 @@ function update() {
   updateHero();
   if (!story) { ticking = false; return; }
   if (pinnedQuery.matches) updatePinned();
-  else if (!reducedMotion.matches) updateStacked();
   ticking = false;
 }
 
@@ -116,8 +105,8 @@ function applyMode() {
   story.classList.toggle('story--pinned', pinned);
   if (!pinned) {
     chapters.forEach((c) => c.classList.remove('is-active'));
-    // Bez animacije: sve slike odmah vidljive
-    if (reducedMotion.matches) figures.forEach((f) => f.style.setProperty('--fill', 1));
+    // Bez animacije: poglavlja jedno ispod drugog, sve slike odmah vidljive
+    figures.forEach((f) => f.style.setProperty('--fill', 1));
   }
   requestUpdate();
 }

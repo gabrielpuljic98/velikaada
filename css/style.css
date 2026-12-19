@@ -439,6 +439,29 @@ a { color: inherit; }
 .gauge__labels li { transition: color 0.3s ease; line-height: 1; }
 .gauge__labels li.is-active { color: var(--cream); }
 
+/* Mobitel: ista "zakačena" priča, ali slika gore, tekst ispod, bez vodostaja */
+@media (max-width: 899px) {
+  .story--pinned .story__track { height: calc(var(--chapters, 4) * 100svh); }
+  .story--pinned .story__stage {
+    height: 100svh;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding: calc(var(--header-h) + var(--space-sm)) var(--gutter) var(--space-md);
+  }
+  .story--pinned .gauge { display: none; }
+  .story--pinned .story__chapters { align-items: start; }
+  .story--pinned .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+    align-content: center;      /* slika + tekst kao jedna cjelina, okomito centrirano */
+    gap: var(--space-sm);
+    max-height: none;
+  }
+  .story--pinned .chapter__figure { max-height: 42svh; }
+  .story--pinned .chapter__title { font-size: var(--fs-md); margin-bottom: 0.5rem; }
+}
+
 /* ---------- 4d. Jelovnik ---------- */
 .menu {
   max-width: var(--max-width);
