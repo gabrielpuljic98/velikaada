@@ -130,11 +130,41 @@ document.querySelectorAll('[data-gallery]').forEach((btn) => {
   });
 });
 
+/* ---------- Linkovi na sekcije bez #oznake u adresi ---------- */
+// Da klik na "Naša priča" ne ostavi #story u adresi: inače bi browser pri
+// sljedećem otvaranju stranice odmah skočio na tu sekciju umjesto na vrh.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.classList.contains('skip-link') || a.getAttribute('href') === '#') return;
+  const target = document.getElementById(a.getAttribute('href').slice(1));
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+});
+
+// Kad stranica dođe s #oznakom (npr. iz rezervacija na "Jelovnik"), browser skoči
+// na sekciju; nakon toga oznaku brišemo, da ponovno otvaranje krene od vrha.
+window.addEventListener('load', () => {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+});
+
 /* ---------- Izbor jezika: ostani na istoj sekciji ---------- */
-// Ako si na #menu i promijeniš jezik, nova stranica se otvori isto na #menu
+// Nova stranica se otvori na sekciji koju trenutno gledaš (npr. jelovnik)
+const sections = [...document.querySelectorAll('main section[id]')];
+
+function currentSectionId() {
+  let id = '';
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top < window.innerHeight * 0.4) id = section.id;
+  }
+  return id;
+}
+
 document.querySelectorAll('.lang-switch__link').forEach((link) => {
   link.addEventListener('click', () => {
-    if (location.hash) link.hash = location.hash;
+    const id = currentSectionId();
+    link.hash = id ? `#${id}` : '';
   });
 });
 
