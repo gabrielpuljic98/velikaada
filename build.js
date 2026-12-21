@@ -17,6 +17,7 @@
    ========================================================================== */
 
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 
 // Adresa stranice — promijeni kad dobiješ svoju domenu (npr. https://velikaada.ba/)
@@ -88,6 +89,11 @@ function langSwitch(current, page, label) {
   return `      <ul class="lang-switch" aria-label="${label}">\n${items.join('\n')}\n      </ul>`;
 }
 
+// Verzija CSS/JS fajlova: mijenja se čim se fajl promijeni, pa browser ne koristi staru kopiju iz keša
+const assetVersion = crypto.createHash('sha1')
+  .update(['css/style.css', 'js/main.js', 'js/rezervacija.js'].map(read).join(''))
+  .digest('hex').slice(0, 8);
+
 const escapeHtml = (str) => str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Jelovnik: grupe i jela iz locales/<jezik>.json → HTML
@@ -126,7 +132,7 @@ function pageVars(page, lang, strings, here, base) {
     return {
       pageTitle: strings['res.metaTitle'],
       pageDescription: strings['res.metaDescription'],
-      pageScripts: `  <script id="res-config" type="application/json">${json}</script>\n  <script src="${base}js/rezervacija.js" defer></script>`,
+      pageScripts: `  <script id="res-config" type="application/json">${json}</script>\n  <script src="${base}js/rezervacija.js?v=${assetVersion}" defer></script>`,
       bodyClass: 'page--sub',
     };
   }
@@ -152,6 +158,7 @@ for (const [page] of Object.entries(PAGES)) {
       homeAnchor: page === 'index' ? '' : home,      // na početnoj "#menu", drugdje "../#menu"
       reserveLink: link(here, dirFor(lang, 'rezervacija')),
       hreflang: hreflang(page),
+      assetVersion,
       phone: contact.phone,
       phoneDisplay: contact.phoneDisplay,
       email: contact.email,

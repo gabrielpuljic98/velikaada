@@ -96,6 +96,12 @@ a { color: inherit; }
 
 .btn--light { background: var(--reed); color: var(--forest); }
 .btn--light:hover { background: var(--cream); }
+.btn--outline {
+  background: transparent;
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1.5px rgba(246, 241, 231, 0.6);
+}
+.btn--outline:hover { background: var(--cream); color: var(--forest); box-shadow: none; }
 
 /* ---------- 4a. Zaglavlje ---------- */
 .site-header {
@@ -552,45 +558,75 @@ a { color: inherit; }
   max-width: calc(var(--max-width) - var(--gutter) * 2);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: stretch;           /* karta iste visine kao lijevi stupac */
 }
 .contact__heading { font-size: var(--fs-xl); margin-bottom: var(--space-sm); }
-.contact__lead { max-width: 36ch; margin-bottom: var(--space-md); opacity: 0.85; }
-.contact__details { margin: var(--space-lg) 0 0; display: grid; gap: var(--space-sm); }
-.contact__row {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: 1px solid rgba(246, 241, 231, 0.25);
+.contact__lead { max-width: 38ch; opacity: 0.85; }
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: var(--space-md);
 }
-.contact__row dt { color: var(--reed); font-size: var(--fs-sm); padding-top: 0.15em; }
-.contact__row dd { margin: 0; }
+
+/* Podaci u mreži 2×2, svaki s tankom linijom iznad */
+.contact__details {
+  margin: var(--space-lg) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-md);
+}
+.contact__item {
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(246, 241, 231, 0.22);
+}
+.contact__item dt {
+  color: var(--reed);
+  font-size: var(--fs-sm);
+  margin-bottom: 0.35rem;
+}
+.contact__item dd { margin: 0; line-height: 1.55; }
+.contact__item a { text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.contact__item a:hover { color: var(--reed); }
 
 .contact__map {
   position: relative;
-  min-height: 22rem;
-  border-radius: 6px;
-  background: rgba(16, 36, 28, 0.35);
+  min-height: 24rem;
+  border-radius: 12px;
   overflow: hidden;
+  background: rgba(16, 36, 28, 0.35);
+  box-shadow: 0 0 0 1px rgba(246, 241, 231, 0.15);
 }
-.contact__map iframe { display: block; width: 100%; height: 100%; min-height: 22rem; border: 0; }
+.contact__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .contact__map-link {
   position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  padding: 0.5rem 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.6rem 1.1rem;
   border-radius: 999px;
-  background: var(--cream);
-  color: var(--forest);
+  background: var(--forest);
+  color: var(--cream);
   font-size: var(--fs-sm);
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(16, 36, 28, 0.25);
+  box-shadow: 0 4px 14px rgba(16, 36, 28, 0.35);
+  transition: background-color 0.2s ease;
 }
-.contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
-.contact__call { color: var(--cream); font-weight: 700; text-underline-offset: 0.3em; }
+.contact__map-link:hover { background: var(--forest-soft); }
+
+@media (max-width: 860px) {
+  .contact__inner { grid-template-columns: minmax(0, 1fr); }
+  .contact__map { min-height: 20rem; }
+}
+@media (max-width: 480px) {
+  .contact__actions .btn { flex: 1 1 100%; }   /* dugmad iste širine, jedno ispod drugog */
+}
+@media (max-width: 420px) {
+  .contact__details { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ---------- 4g. Podnožje ---------- */
 .site-footer {
