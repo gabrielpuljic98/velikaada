@@ -226,13 +226,15 @@
   "contact": {
     "heading": "Visit us by the water",
     "lead": "For larger groups and celebrations, we recommend booking a day ahead.",
-    "call": "Call to book",
+    "call": "Call us",
     "addressLabel": "Address",
-    "address": "Blagaj 5<br>Blagaj, Bosnia and Herzegovina",
+    "address": "Blagaj 5, Mostar<br>Bosnia and Herzegovina",
     "hoursLabel": "Opening hours",
-    "hours": "Every day: 09:00 – 23:00",
+    "hours": "Mon – Fri: 10:00 – 23:00<br>Sat – Sun: 09:00 – 23:00",
     "phoneLabel": "Phone",
-    "map": "The location map goes here."
+    "emailLabel": "Email",
+    "mapTitle": "Map: Velika ada restaurant, Blagaj",
+    "openMaps": "Open in Google Maps"
   },
   "footer": {
     "copy": "Velika ada Restaurant"

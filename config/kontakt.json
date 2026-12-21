@@ -1,0 +1,11 @@
+{
+  "_upute": "Kontakt podaci restorana. Koriste se na svim stranicama i u rezervacijama. Nakon izmjene: node build.js",
+  "phone": "+38736836797",
+  "phoneDisplay": "+387 36 836 797",
+  "email": "velika.ada@gmail.com",
+  "mapsUrl": "https://maps.app.goo.gl/mxLQS7Q4feUSbUeC7",
+  "instagram": "https://www.instagram.com/restoran_velikaada/",
+  "facebook": "",
+  "mapsLat": 43.2593607,
+  "mapsLng": 17.8844775
+}

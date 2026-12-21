@@ -51,7 +51,14 @@ const locales = Object.fromEntries(
 );
 
 // Postavke rezervacija se ugrađuju u stranicu, pa ih JS čita bez dodatnog zahtjeva
-const reservationConfig = JSON.parse(read('config/rezervacije.json'));
+const contact = JSON.parse(read('config/kontakt.json'));
+const reservationConfig = { ...JSON.parse(read('config/rezervacije.json')), phone: contact.phone, phoneDisplay: contact.phoneDisplay };
+
+// Društvene mreže u podnožju: prazan link se ne prikazuje
+const socialLinks = [['Instagram', contact.instagram], ['Facebook', contact.facebook]]
+  .filter(([, url]) => url)
+  .map(([name, url]) => `      <li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`)
+  .join('\n');
 
 // Putanja stranice gledano iz root-a, npr. 'hr/rezervacija/'
 const dirFor = (lang, page) => (lang === DEFAULT_LANG ? '' : `${lang}/`) + PAGES[page];
@@ -121,8 +128,6 @@ function pageVars(page, lang, strings, here, base) {
       pageDescription: strings['res.metaDescription'],
       pageScripts: `  <script id="res-config" type="application/json">${json}</script>\n  <script src="${base}js/rezervacija.js" defer></script>`,
       bodyClass: 'page--sub',
-      resPhone: reservationConfig.phone,
-      resPhoneDisplay: reservationConfig.phoneDisplay,
     };
   }
   return {};
@@ -147,6 +152,12 @@ for (const [page] of Object.entries(PAGES)) {
       homeAnchor: page === 'index' ? '' : home,      // na početnoj "#menu", drugdje "../#menu"
       reserveLink: link(here, dirFor(lang, 'rezervacija')),
       hreflang: hreflang(page),
+      phone: contact.phone,
+      phoneDisplay: contact.phoneDisplay,
+      email: contact.email,
+      mapsUrl: contact.mapsUrl,
+      mapsEmbed: `https://www.google.com/maps?q=${contact.mapsLat},${contact.mapsLng}&z=16&output=embed`,   // oznaka tačno na restoranu
+      socialLinks,
       langSwitch: langSwitch(lang, page, strings['a11y.langLabel']),
       ...pageVars(page, lang, strings, here, base),
     };

@@ -7,8 +7,6 @@
     "accessKey": ""
   },
 
-  "phone": "+38700000000",
-  "phoneDisplay": "+387 00 000 000",
   "timeZone": "Europe/Sarajevo",
 
   "slotMinutes": 30,
@@ -18,11 +16,11 @@
   "lastSeatingMinutesBeforeClose": 90,
 
   "openingHours": {
-    "mon": { "open": "09:00", "close": "23:00" },
-    "tue": { "open": "09:00", "close": "23:00" },
-    "wed": { "open": "09:00", "close": "23:00" },
-    "thu": { "open": "09:00", "close": "23:00" },
-    "fri": { "open": "09:00", "close": "23:00" },
+    "mon": { "open": "10:00", "close": "23:00" },
+    "tue": { "open": "10:00", "close": "23:00" },
+    "wed": { "open": "10:00", "close": "23:00" },
+    "thu": { "open": "10:00", "close": "23:00" },
+    "fri": { "open": "10:00", "close": "23:00" },
     "sat": { "open": "09:00", "close": "23:00" },
     "sun": { "open": "09:00", "close": "23:00" }
   },

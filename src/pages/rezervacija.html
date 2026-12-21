@@ -10,7 +10,7 @@
       </div>
 
       <noscript>
-        <p class="res__notice">{{res.noscript}} <a href="tel:{{resPhone}}">{{resPhoneDisplay}}</a></p>
+        <p class="res__notice">{{res.noscript}} <a href="tel:{{phone}}">{{phoneDisplay}}</a></p>
       </noscript>
 
       <!-- Obrazac je skriven dok se JS ne učita (bez JS-a ostaje samo telefon iznad) -->
@@ -38,7 +38,7 @@
                 <output class="stepper__value" data-guests-out aria-live="polite"></output>
                 <button class="stepper__btn" type="button" data-guests-inc aria-label="{{res.more}}">+</button>
               </div>
-              <p class="res__hint" data-large-group hidden>{{res.largeGroup}} <a href="tel:{{resPhone}}">{{resPhoneDisplay}}</a></p>
+              <p class="res__hint" data-large-group hidden>{{res.largeGroup}} <a href="tel:{{phone}}">{{phoneDisplay}}</a></p>
             </fieldset>
 
             <fieldset class="res__step">

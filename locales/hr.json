@@ -222,13 +222,15 @@
   "contact": {
     "heading": "Dođite na adu",
     "lead": "Za veće grupe i proslave preporučujemo rezervaciju dan ranije.",
-    "call": "Nazovite za rezervaciju",
+    "call": "Nazovite nas",
     "addressLabel": "Adresa",
-    "address": "Blagaj 5<br>Blagaj, Bosna i Hercegovina",
+    "address": "Blagaj 5, Mostar<br>Bosna i Hercegovina",
     "hoursLabel": "Radno vrijeme",
-    "hours": "Svaki dan: 09:00 – 23:00",
+    "hours": "Pon – Pet: 10:00 – 23:00<br>Sub – Ned: 09:00 – 23:00",
     "phoneLabel": "Telefon",
-    "map": "Ovdje ide karta s lokacijom."
+    "emailLabel": "Email",
+    "mapTitle": "Karta: Restoran Velika ada, Blagaj",
+    "openMaps": "Otvori u Google kartama"
   },
   "footer": {
     "copy": "Restoran Velika ada"

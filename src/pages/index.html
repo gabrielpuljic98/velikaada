@@ -158,8 +158,10 @@
           <h2 class="contact__heading" id="contact-heading">{{contact.heading}}</h2>
           <p class="contact__lead">{{contact.lead}}</p>
 
-          <!-- ZAMIJENI: pravi broj telefona (format +387…) -->
-          <a class="btn btn--light" href="tel:+38700000000">{{contact.call}}</a>
+          <div class="contact__actions">
+            <a class="btn btn--light" href="{{reserveLink}}">{{cta.book}}</a>
+            <a class="contact__call" href="tel:{{phone}}">{{contact.call}}</a>
+          </div>
 
           <dl class="contact__details">
             <div class="contact__row">
@@ -172,14 +174,18 @@
             </div>
             <div class="contact__row">
               <dt>{{contact.phoneLabel}}</dt>
-              <dd><a href="tel:+38700000000">+387 00 000 000</a></dd>
+              <dd><a href="tel:{{phone}}">{{phoneDisplay}}</a></dd>
+            </div>
+            <div class="contact__row">
+              <dt>{{contact.emailLabel}}</dt>
+              <dd><a href="mailto:{{email}}">{{email}}</a></dd>
             </div>
           </dl>
         </div>
 
-        <!-- ZAMIJENI: Google Maps embed (Share → Embed a map → kopiraj <iframe>) -->
         <div class="contact__map">
-          <p>{{contact.map}}</p>
+          <iframe src="{{mapsEmbed}}" title="{{contact.mapTitle}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="contact__map-link" href="{{mapsUrl}}" target="_blank" rel="noopener">{{contact.openMaps}}</a>
         </div>
       </div>
     </section>

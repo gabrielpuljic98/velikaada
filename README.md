@@ -34,6 +34,7 @@ Svaki jezik ima svoju adresu (a ne zamjenu teksta JavaScriptom) jer tako Google 
 src/pages/          stranice: index.html (početna), rezervacija.html
 src/partials/       zajednički dijelovi: head, header, footer
 locales/*.json      prijevodi (en, hr, de)
+config/kontakt.json      telefon, email, karta, Instagram (koristi se svugdje)
 config/rezervacije.json  postavke rezervacija
 build.js            generira sve stranice na sva tri jezika
 js/rezervacija.js   kalendar, termini i slanje rezervacija
@@ -88,7 +89,6 @@ Gost bira **datum → broj osoba → vrijeme → podatke**. Zahtjev stiže resto
 | Postavka | Značenje |
 |---|---|
 | `email.accessKey` | ključ s [web3forms.com](https://web3forms.com) (besplatno). **Dok je prazan, obrazac ne šalje ništa, nego gosta upućuje na telefon.** |
-| `phone`, `phoneDisplay` | broj za poziv (format `+387…`) i kako se prikazuje |
 | `timeZone` | vremenska zona restorana; "danas" i "sada" računaju se po njoj, ne po vremenu gosta |
 | `slotMinutes` | razmak između termina (30 = 12:00, 12:30, …) |
 | `minNoticeHours` | koliko sati unaprijed najranije (2 = u 15:00 prvi termin je 17:00) |
@@ -137,10 +137,8 @@ Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, sman
 
 - [ ] Priča: potvrditi 2014. (tekst prema članku Hercegovka.net, 12.10.2022., ispravljeno prema vlasniku: obitelj Puljić-Vlahić, otvaranje 1. 5. 2016.)
 - [ ] Fotografije hrane za jelovnik/galeriju
-- [ ] Telefon (kontakt + `config/rezervacije.json`); potvrditi adresu "Blagaj 5" i radno vrijeme 09–23
 - [ ] Rezervacije: Web3Forms ključ u `config/rezervacije.json`, probna rezervacija
-- [ ] Google Maps embed u `.contact__map`
-- [ ] Linkovi na Instagram / Facebook
+- [ ] Facebook link u `config/kontakt.json` (prazno = ne prikazuje se)
 - [ ] Favicon i slika za dijeljenje (Open Graph)
 
 ## Objava (GitHub Pages)
