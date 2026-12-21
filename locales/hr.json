@@ -33,12 +33,12 @@
   },
   "story": {
     "heading": "Kako je nastala Velika ada",
-    "lead": "Velika ada nije nastala na praznom mjestu, nego na zgarištu obiteljske kuće.",
+    "lead": "Velika ada nije nastala na praznom mjestu, nego na ruševini obiteljske kuće.",
     "c1": {
-      "gauge": "Zgarište",
+      "gauge": "Ruševina",
       "label": "Nekad",
       "title": "Kuća koje više nema",
-      "text": "Na ovom imanju uz Bunu nekada je stajala kuća obitelji Puljić-Vlahić. Požar je od nje ostavio samo zgarište.",
+      "text": "Na ovom imanju uz Bunu nekada je stajala kuća obitelji Puljić-Vlahić. Požar je od nje ostavio samo ruševinu.",
       "alt": "Ruševine stare obiteljske kuće"
     },
     "c2": {
