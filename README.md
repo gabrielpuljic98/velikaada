@@ -135,7 +135,7 @@ Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, sman
 
 ## Šta još treba (placeholderi)
 
-- [ ] Priča: potvrditi 2014. (tekst prema članku Hercegovka.net, 12.10.2022.); otvaranje 2016.
+- [ ] Priča: potvrditi 2014. (tekst prema članku Hercegovka.net, 12.10.2022., ispravljeno prema vlasniku: obitelj Puljić-Vlahić, otvaranje 1. 5. 2016.)
 - [ ] Fotografije hrane za jelovnik/galeriju
 - [ ] Telefon (kontakt + `config/rezervacije.json`); potvrditi adresu "Blagaj 5" i radno vrijeme 09–23
 - [ ] Rezervacije: Web3Forms ključ u `config/rezervacije.json`, probna rezervacija

@@ -38,21 +38,21 @@
       "gauge": "Ruins",
       "label": "Before",
       "title": "A house that burned down",
-      "text": "A family house once stood on this land by the Buna, home to the Puljić family. A fire left nothing of it but ruins.",
+      "text": "A house once stood on this land by the Buna, home to the Puljić-Vlahić family. A fire left nothing of it but ruins.",
       "alt": "Ruins of the old family house"
     },
     "c2": {
       "gauge": "Return",
       "label": "2014",
       "title": "Coming back",
-      "text": "The family decided to return to their land. Instead of rebuilding their home first, they started with a restaurant.",
+      "text": "The family decided to return to their land and build a restaurant where the old house once stood.",
       "alt": "The ruins and the land before construction began"
     },
     "c3": {
       "gauge": "Building",
-      "label": "2016",
+      "label": "1 May 2016",
       "title": "Day and night",
-      "text": "The start was hard and uncertain. The restaurant grew out of the whole family's stubborn work, day and night, and only after it came a new family home.",
+      "text": "The start was hard and uncertain. The restaurant grew out of the whole family's stubborn work, day and night, and opened its doors to the first guests.",
       "alt": "The restaurant building today"
     },
     "c4": {

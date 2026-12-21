@@ -38,21 +38,21 @@
       "gauge": "Zgarište",
       "label": "Nekad",
       "title": "Kuća koje više nema",
-      "text": "Na ovom imanju uz Bunu nekada je stajala kuća obitelji Puljić. Požar je od nje ostavio samo zgarište.",
+      "text": "Na ovom imanju uz Bunu nekada je stajala kuća obitelji Puljić-Vlahić. Požar je od nje ostavio samo zgarište.",
       "alt": "Ruševine stare obiteljske kuće"
     },
     "c2": {
       "gauge": "Povratak",
       "label": "2014.",
       "title": "Povratak na imanje",
-      "text": "Obitelj se odlučila vratiti na svoje imanje. Umjesto da prvo obnove dom, krenuli su od restorana.",
+      "text": "Obitelj se odlučila vratiti na svoje imanje i na mjestu stare kuće izgraditi restoran.",
       "alt": "Ruševine i imanje prije početka gradnje"
     },
     "c3": {
       "gauge": "Gradnja",
-      "label": "2016.",
+      "label": "1. svibnja 2016.",
       "title": "Danju i noću",
-      "text": "Početak je bio težak i neizvjestan. Restoran je nastao upornim radom cijele obitelji, danju i noću, a tek nakon njega i nova obiteljska kuća.",
+      "text": "Početak je bio težak i neizvjestan. Restoran je nastao upornim radom cijele obitelji, danju i noću, i otvorio vrata prvim gostima.",
       "alt": "Zgrada restorana danas"
     },
     "c4": {
