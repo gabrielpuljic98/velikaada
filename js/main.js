@@ -72,10 +72,25 @@ function updatePinned() {
 /* ---------- Hero paralaksa ---------- */
 const heroImg = document.querySelector('.hero__img');
 
+// Zaglavlje se prilagođava sekciji ispod sebe (data-header u HTML-u):
+// preko svijetlih sekcija je zeleno, preko tamnih svijetlo, preko heroja prozirno.
+const headerZones = [...document.querySelectorAll('[data-header]')];
+
+function updateHeaderTheme() {
+  const line = header.offsetHeight / 2;               // sredina zaglavlja
+  let theme = 'cream';
+  for (const zone of headerZones) {
+    const r = zone.getBoundingClientRect();
+    if (r.top <= line && r.bottom > line) theme = zone.dataset.header;
+  }
+  header.classList.toggle('is-green', theme === 'green');
+}
+
 function updateHero() {
   if (!hero) return;   // podstranica: zaglavlje je stalno puno (CSS .page--sub)
   const y = window.scrollY;
   header.classList.toggle('is-solid', y > hero.offsetHeight - 80);
+  updateHeaderTheme();
   if (!reducedMotion.matches && y < hero.offsetHeight) {
     heroImg.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
   }

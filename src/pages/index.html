@@ -40,7 +40,7 @@
       - Vodostaj lijevo pokazuje gdje si u priči.
       Novo poglavlje = kopiraj jedan <li class="chapter">, dodaj oznaku u .gauge__labels i ključeve u locales/*.json.
     -->
-    <section class="story" id="story" aria-labelledby="story-heading">
+    <section class="story" id="story" data-header="cream" aria-labelledby="story-heading">
       <div class="story__intro">
         <h2 class="story__heading" id="story-heading">{{story.heading}}</h2>
         <p class="story__lead">{{story.lead}}</p>
@@ -116,7 +116,7 @@
     </section>
 
     <!-- ============ JELOVNIK ============ -->
-    <section class="menu" id="menu" aria-labelledby="menu-heading">
+    <section class="menu" id="menu" data-header="green" aria-labelledby="menu-heading">
       <div class="menu__head">
         <h2 class="menu__heading" id="menu-heading">{{menu.heading}}</h2>
         <p class="menu__lead">{{menu.lead}}</p>
@@ -129,7 +129,7 @@
     </section>
 
     <!-- ============ GALERIJA ============ -->
-    <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+    <section class="gallery" id="gallery" data-header="green" aria-labelledby="gallery-heading">
       <div class="gallery__head">
         <h2 class="gallery__heading" id="gallery-heading">{{gallery.heading}}</h2>
         <div class="gallery__controls">
@@ -152,7 +152,7 @@
     </section>
 
     <!-- ============ KONTAKT ============ -->
-    <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <section class="contact" id="contact" data-header="cream" aria-labelledby="contact-heading">
       <div class="contact__inner">
         <div class="contact__info">
           <h2 class="contact__heading" id="contact-heading">{{contact.heading}}</h2>

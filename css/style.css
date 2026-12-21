@@ -123,6 +123,18 @@ a { color: inherit; }
   color: var(--forest);
   box-shadow: 0 1px 0 rgba(28, 72, 55, 0.12);
 }
+/* Preko svijetlih sekcija (jelovnik, galerija, rezervacije) zaglavlje je zeleno */
+.site-header.is-solid.is-green,
+.page--sub .site-header {
+  background: var(--forest);
+  color: var(--cream);
+  box-shadow: none;
+}
+/* Zeleno dugme bi se stopilo sa zelenim zaglavljem, pa postaje svijetlo */
+.site-header.is-solid.is-green .btn,
+.page--sub .site-header .btn { background: var(--reed); color: var(--forest); }
+.site-header.is-solid.is-green .btn:hover,
+.page--sub .site-header .btn:hover { background: var(--cream); }
 
 /* Logo u zaglavlju: drvo + natpis. Oba SVG-a su CSS maske, pa preuzimaju boju teksta
    (krem preko fotografije, zelena kad zaglavlje dobije pozadinu) */
@@ -646,12 +658,6 @@ a { color: inherit; }
 .site-footer a:hover { color: var(--cream); }
 
 /* ---------- 4h. Rezervacije ---------- */
-/* Podstranice nemaju hero, pa je zaglavlje odmah puno */
-.page--sub .site-header {
-  background: var(--cream);
-  color: var(--forest);
-  box-shadow: 0 1px 0 rgba(28, 72, 55, 0.12);
-}
 
 .res {
   padding: calc(var(--header-h) + var(--space-lg)) var(--gutter) var(--space-xl);
