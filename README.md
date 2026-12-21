@@ -138,7 +138,6 @@ Nova fotografija: pošalji original u punoj rezoluciji. Pretvaranje u WebP, sman
 - [ ] Priča: potvrditi 2014. (tekst prema članku Hercegovka.net, 12.10.2022., ispravljeno prema vlasniku: obitelj Puljić-Vlahić, otvaranje 1. 5. 2016.)
 - [ ] Fotografije hrane za jelovnik/galeriju
 - [ ] Rezervacije: Web3Forms ključ u `config/rezervacije.json`, probna rezervacija
-- [ ] Facebook link u `config/kontakt.json` (prazno = ne prikazuje se)
 - [ ] Favicon i slika za dijeljenje (Open Graph)
 
 ## Objava (GitHub Pages)
