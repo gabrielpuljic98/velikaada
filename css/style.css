@@ -123,6 +123,12 @@ a { color: inherit; }
   color: var(--forest);
   box-shadow: 0 1px 0 rgba(28, 72, 55, 0.12);
 }
+/* Preko heroja, čim se krene skrolati: tamna poluprozirna traka, da se sadržaj ne preklapa s logom */
+.site-header.is-scrolled:not(.is-solid) {
+  background: rgba(16, 36, 28, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+}
 /* Preko svijetlih sekcija (jelovnik, galerija, rezervacije) zaglavlje je zeleno */
 .site-header.is-solid.is-green,
 .page--sub .site-header {
@@ -265,9 +271,12 @@ a { color: inherit; }
   z-index: -1;
 }
 .hero__img {
+  --hero-blur: 3px;        /* jačina zamućenja: 0px = oštro, 6px = jako mutno */
   width: 100%;
   height: 115%;            /* malo više od ekrana zbog paralakse */
   object-fit: cover;
+  filter: blur(var(--hero-blur));
+  transform: scale(1.04);  /* blur zamuti i rubove; malo uvećanje ih skriva */
   will-change: transform;
 }
 /* Zatamnjenje odozdo da tekst bude čitljiv na bilo kojoj fotografiji */

@@ -90,9 +90,10 @@ function updateHero() {
   if (!hero) return;   // podstranica: zaglavlje je stalno puno (CSS .page--sub)
   const y = window.scrollY;
   header.classList.toggle('is-solid', y > hero.offsetHeight - 80);
+  header.classList.toggle('is-scrolled', y > 24);   // preko heroja: poluprozirna pozadina čim se krene skrolati
   updateHeaderTheme();
   if (!reducedMotion.matches && y < hero.offsetHeight) {
-    heroImg.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
+    heroImg.style.transform = `translate3d(0, ${y * 0.25}px, 0) scale(1.04)`;   // scale: vidi .hero__img u CSS-u
   }
 }
 
