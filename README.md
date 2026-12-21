@@ -127,7 +127,7 @@ Fotografije su u `assets/images/` kao WebP, svaka u dvije veličine (browser sam
 |---|---|
 | `hero-terasa-1200/2400.webp` | hero na desktopu i vodoravnim ekranima |
 | `galerija-jutro-800/1080.webp` | hero na mobitelu (uspravan ekran) + galerija |
-| `galerija-jutro-800/1080.webp` (s Instagrama, manja rezolucija), `galerija-vrt/odozgo/livada/paviljon/zgrada/buna-zimi-800/1600.webp` | galerija (opis ispod svake slike je u `locales/*.json` pod `gallery.caption`) |
+| `galerija-jutro-800/1080.webp` (s Instagrama, manja rezolucija), `galerija-vrt/odozgo/livada/paviljon/zgrada/buna-zimi-800/1600.webp` | galerija (opis za Google i čitače ekrana je u `locales/*.json` pod `gallery.alt`) |
 | `prica-1-rusevina-1600.webp`, `prica-2-povratak-1600.webp` | priča, poglavlja 1–2 (stare fotografije, okrenute) |
 | `galerija-zgrada-1600.webp`, `galerija-odozgo-1600.webp` | priča, poglavlja 3–4 (iste kao u galeriji) |
 

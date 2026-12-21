@@ -209,7 +209,7 @@
     "prev": "Prethodna fotografija",
     "next": "Sljedeća fotografija",
     "label": "Fotografije restorana",
-    "caption": {
+    "alt": {
       "jutro": "Jutro na Buni: izmaglica, izlazak sunca i stari drveni mostić",
       "vrt": "Vrt ljeti: cvijeće, vrbe i stolovi u hladu",
       "odozgo": "Terasa i Buna odozgo",
